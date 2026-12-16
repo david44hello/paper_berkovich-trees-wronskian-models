@@ -1,0 +1,1277 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,enumitem}
+\usepackage[margin=1in]{geometry}
+\setlist{topsep=4pt,itemsep=2pt,parsep=0pt,leftmargin=1.8em}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
+
+\hypersetup{
+  pdftitle={Berkovich Trees Rule Out the Extremal Wronskian Models That Survive Every Local Test},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{maintheorem}{Theorem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{claim}{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks
+
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\dlog}{\operatorname{dlog}}
+\newcommand{\Div}{\operatorname{div}}
+
+\title[Berkovich Trees Rule Out Extremal Wronskian Models]{Berkovich Trees Rule Out the Extremal Wronskian Models That Survive Every Local Test}
+\author{Dave Goel}
+\dedicatory{\normalfont\footnotesize First version: December 15, 2026. This version: December 16, 2026.}
+\subjclass[2020]{Primary 14H45, 14G22; Secondary 11D41, 14H50, 14T15}
+\keywords{spanning curves, logarithmic Wronskian, Berkovich projective line, $p$-adic reduction, Frobenius rank, function-field abc, extremal order arrays}
+
+\begin{document}
+
+\begin{abstract}
+For spanning curves of degree $d > 0$ on the five-term sum hyperplane over $\overline{\QQ}$ with reduced boundary $B$ and $\chi := 2g - 2 + |B|$, the logarithmic Wronskian gives $d/\chi \le 6$ against Browkin and Brzezi\'nski's lower bound $5$. We classify the full $d/\chi = 6$ numerical face at ranks three and four, and show that every constant-subspace bound holds automatically on strict profiles with $d/\chi \ge 5$. Using triangle logarithmic differentials, we exclude the six-mark bipyramid and the four-mark and cyclic five-mark models. Two genus-zero models ($12$ marks, $d = 60$; $60$ marks, $d = 348$) pass every Wronskian, triangle, and simultaneous formal-germ test. Via $p$-adic Berkovich trees at $p = 17, 5, 7$, we rule out both on $\PP^1$ for arbitrary placements, exclude all uniform distinct-permutation $p$-divisible ($p \ge 5$, residue $\ge 2$) profiles with $b \le 15$, all $20$-mark distinct-permutation $(0,0,2,5,20)$ arrays, and mixed distinct-row $(0,0,a_i,10,15)$ profiles, and prove monotonicity and span-independence of $B_n$. The numerical optimum at ranks three and four, and key algebraic and finite-field steps of the other proofs, are verified in Lean 4.\footnotemark[1]
+\end{abstract}
+
+\maketitle
+\footnotetext[1]{We verify in Lean 4 Theorem 1 and selected steps of the other proofs: the exclusion of the four-mark and cyclic five-mark arrays in Theorem 2(2) at normalized placements of the marks, and selected characteristic-17 and characteristic-5 eliminations behind Theorems 3, 4 and 5, including the classification and independence step for the last five-edge graphs; the curve and Berkovich-tree arguments are not formalized. Checked with lake comparator using nanoda 0.4.32. Lean source: \url{https://github.com/david44hello/paper_berkovich-trees-wronskian-models/tree/v1.31/lean}}\setcounter{footnote}{1}
+
+\section{Introduction}\label{sec:intro}
+
+Throughout, we work over an algebraically closed field $k$ of characteristic zero, and we fix an integer $n \ge 2$. Let $C$ be a smooth integral projective curve of genus $g = g(C)$, and let $f_0, \dots, f_n \in H^0(C, L)$ be $n + 1$ nonzero sections of a degree-$d$ line bundle $L$ ($d > 0$) with no common zero that sum to zero. We say that the tuple is \emph{nondegenerate} if no nonempty proper subsum vanishes identically, and we call it a \emph{circuit} if the sections span an $n$-dimensional space, so that their image spans the sum hyperplane
+\[
+  X := \{X_0 + X_1 + \dots + X_n = 0\} \simeq \PP^{n-1}.
+\]
+Let $B \subset C$ be the reduced union of the zero sets of $f_0, \dots, f_n$. We write $b := |B|$, $\chi := 2g(C) - 2 + b$, and $c_n := \binom{n}{2}$, and we denote by $B_n$ the supremum of $d/\chi$ over normalizations of geometrically integral spanning curves in $X$ over $\overline{\QQ}$ meeting the coordinate torus.
+
+From the classical logarithmic Wronskian~\cite{BM86,Vol85} and the rational Browkin--Brzezi\'nski families~\cite{BB94,Gra26} (see also~\cite{Sto81,Mas84,Zan93}), we have
+\begin{equation}\label{eq:intro-Bn}
+  2n - 3 \le B_n \le c_n, \qquad \text{and in particular} \qquad 5 \le B_4 \le 6.
+\end{equation}
+For five terms ($n = 4$), narrowing the gap between $5$ and $6$ is the central geometric problem for sharp many-term function-field $abc$ bounds. At multiplicative ranks $3$ and $4$, even the complete constant-subspace logarithmic Wronskian relaxation reaches $d/\chi = 6$.
+
+\begin{figure}[t!]
+\centering
+\resizebox{0.99\textwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize, >=Stealth]
+  \definecolor{newdark}{RGB}{14,88,46}
+  \definecolor{priorpale}{RGB}{204,236,214}
+  \definecolor{opengray}{RGB}{234,237,242}
+  \definecolor{openborder}{RGB}{120,128,142}
+  \definecolor{barred}{RGB}{184,36,36}
+  \definecolor{softred}{RGB}{246,216,216}
+
+  \fill[priorpale] (0.00, 12.92) rectangle (0.32, 13.16);
+  \draw[newdark!75] (0.00, 12.92) rectangle (0.32, 13.16);
+  \node[anchor=west, font=\fontsize{6.2}{7.0}\selectfont] at (0.40, 13.04) {Passes coordinate/local tests};
+
+  \fill[opengray] (4.15, 12.92) rectangle (4.47, 13.16);
+  \draw[openborder, dashed, thick] (4.15, 12.92) rectangle (4.47, 13.16);
+  \node[anchor=west, font=\fontsize{6.2}{7.0}\selectfont] at (4.55, 13.04) {Open for global $\PP^1$ curve};
+
+  \fill[softred] (8.55, 12.92) rectangle (8.87, 13.16);
+  \fill[pattern=north east lines, pattern color=barred!45] (8.55, 12.92) rectangle (8.87, 13.16);
+  \draw[barred!70] (8.55, 12.92) rectangle (8.87, 13.16);
+  \node[anchor=west, font=\fontsize{6.2}{7.0}\selectfont] at (8.95, 13.04) {Ruled out by triangle/cyclic (\S\ref*{sec:triangle})};
+
+  \fill[barred!82] (13.30, 12.92) rectangle (13.62, 13.16);
+  \draw[barred!95!black, thick] (13.30, 13.16) rectangle (13.62, 12.92);
+  \node[anchor=west, font=\fontsize{6.2}{7.0}\selectfont\bfseries, text=barred!90!black] at (13.70, 13.04) {Ruled out by Berkovich tree};
+
+  \begin{scope}[yshift=6.68cm]
+    \node[anchor=west, font=\footnotesize\bfseries] at (0.0, 5.56) {(a) Prior knowledge~\cite{BM86,Vol85,BB94,Gra26}: $5 \le B_4 \le 6$ with all six principal $d = 6\chi$ order arrays open};
+
+    \foreach \xpos in {7.35, 9.80, 12.25} {
+      \draw[gray!35, densely dotted, thick] (\xpos, 0.72) -- (\xpos, 4.82);
+    }
+    \node[anchor=south, font=\fontsize{5.9}{6.6}\selectfont] at (6.12, 4.86) {1.\ Coord.\ Wronsk.};
+    \node[anchor=south, font=\fontsize{5.9}{6.6}\selectfont] at (8.57, 4.86) {2.\ Triangle / cyclic};
+    \node[anchor=south, font=\fontsize{5.9}{6.6}\selectfont] at (11.02, 4.86) {3.\ Formal germs};
+    \node[anchor=south, font=\fontsize{5.9}{6.6}\selectfont\bfseries] at (14.02, 4.86) {4.\ Global $\PP^1$ curve};
+
+    \node[anchor=east, font=\fontsize{6.5}{7.3}\selectfont] at (4.72, 4.40) {$b=4,\; d=12$, rk $3$ four-mark};
+    \fill[priorpale] (4.90, 4.18) rectangle (7.35, 4.62);
+    \fill[opengray] (7.35, 4.18) rectangle (15.80, 4.62);
+    \draw[openborder, dashed, thick] (7.35, 4.18) rectangle (15.80, 4.62);
+    \node[font=\fontsize{5.9}{6.5}\selectfont, text=openborder!85!black] at (11.57, 4.40) {OPEN under prior coordinate Wronskian ($d = 6\chi$)};
+
+    \node[anchor=east, font=\fontsize{6.5}{7.3}\selectfont] at (4.72, 3.74) {$b=5,\; d=18$, rk $4$ $(0,0,3,6,9)$};
+    \fill[priorpale] (4.90, 3.52) rectangle (7.35, 3.96);
+    \fill[opengray] (7.35, 3.52) rectangle (15.80, 3.96);
+    \draw[openborder, dashed, thick] (7.35, 3.52) rectangle (15.80, 3.96);
+    \node[font=\fontsize{5.9}{6.5}\selectfont, text=openborder!85!black] at (11.57, 3.74) {OPEN under prior coordinate Wronskian ($d = 6\chi$)};
+
+    \node[anchor=east, font=\fontsize{6.5}{7.3}\selectfont] at (4.72, 3.08) {$b=6,\; d=24$, rk $3$ $(2,6,12,0,0)$};
+    \fill[priorpale] (4.90, 2.86) rectangle (7.35, 3.30);
+    \fill[opengray] (7.35, 2.86) rectangle (15.80, 3.30);
+    \draw[openborder, dashed, thick] (7.35, 2.86) rectangle (15.80, 3.30);
+    \node[font=\fontsize{5.9}{6.5}\selectfont, text=openborder!85!black] at (11.57, 3.08) {OPEN under prior coordinate Wronskian ($d = 6\chi$)};
+
+    \node[anchor=east, font=\fontsize{6.5}{7.3}\selectfont] at (4.72, 2.42) {$b=12,\; d=60$, rk $3$ $(17,3,5)$};
+    \fill[priorpale] (4.90, 2.20) rectangle (7.35, 2.64);
+    \fill[opengray] (7.35, 2.20) rectangle (15.80, 2.64);
+    \draw[openborder, dashed, thick] (7.35, 2.20) rectangle (15.80, 2.64);
+    \node[font=\fontsize{5.9}{6.5}\selectfont, text=openborder!85!black] at (11.57, 2.42) {OPEN under prior coordinate Wronskian ($d = 6\chi$)};
+
+    \node[anchor=east, font=\fontsize{6.5}{7.3}\selectfont] at (4.72, 1.76) {$b=20,\; d=108$, rk $4$ $(0,0,2,5,20)$};
+    \fill[priorpale] (4.90, 1.54) rectangle (7.35, 1.98);
+    \fill[opengray] (7.35, 1.54) rectangle (15.80, 1.98);
+    \draw[openborder, dashed, thick] (7.35, 1.54) rectangle (15.80, 1.98);
+    \node[font=\fontsize{5.9}{6.5}\selectfont, text=openborder!85!black] at (11.57, 1.76) {OPEN under prior coordinate Wronskian ($d = 6\chi$)};
+
+    \node[anchor=east, font=\fontsize{6.5}{7.3}\selectfont] at (4.72, 1.10) {$b=60,\; d=348$, rk $4$ $(0,0,4,10,15)$};
+    \fill[priorpale] (4.90, 0.88) rectangle (7.35, 1.32);
+    \fill[opengray] (7.35, 0.88) rectangle (15.80, 1.32);
+    \draw[openborder, dashed, thick] (7.35, 0.88) rectangle (15.80, 1.32);
+    \node[font=\fontsize{5.9}{6.5}\selectfont, text=openborder!85!black] at (11.57, 1.10) {OPEN under prior coordinate Wronskian ($d = 6\chi$)};
+
+    \draw[thick] (4.90, 0.72) -- (15.80, 0.72);
+    \draw[thick] (4.90, 0.72) -- (4.90, 4.82);
+    \node[anchor=north, font=\fontsize{6.0}{6.7}\selectfont] at (10.35, 0.44) {Prior baseline~\cite{BM86,Vol85,BB94,Gra26}: $5 \le B_4 \le 6$, with coordinate Wronskian stalling at $d/\chi = 6$ on all six models};
+  \end{scope}
+
+  \begin{scope}[yshift=0.00cm]
+    \node[anchor=west, font=\footnotesize\bfseries] at (0.0, 5.56) {(b) This paper (Theorems~\ref*{thm:num-opt}--\ref*{thm:res-two}): triangle/cyclic and $p$-adic Berkovich obstructions rule out all six models};
+
+    \foreach \xpos in {7.35, 9.80, 12.25} {
+      \draw[gray!35, densely dotted, thick] (\xpos, 0.72) -- (\xpos, 4.82);
+    }
+    \node[anchor=south, font=\fontsize{5.9}{6.6}\selectfont] at (6.12, 4.86) {1.\ Subspace Wronsk.};
+    \node[anchor=south, font=\fontsize{5.9}{6.6}\selectfont] at (8.57, 4.86) {2.\ Triangle / cyclic};
+    \node[anchor=south, font=\fontsize{5.9}{6.6}\selectfont] at (11.02, 4.86) {3.\ Formal germs};
+    \node[anchor=south, font=\fontsize{5.9}{6.6}\selectfont\bfseries] at (14.02, 4.86) {4.\ Global $\PP^1$ curve};
+
+    \node[anchor=east, font=\fontsize{6.5}{7.3}\selectfont] at (4.72, 4.40) {$b=4,\; d=12$, rk $3$ (\S\ref*{sec:num-opt})};
+    \fill[priorpale] (4.90, 4.18) rectangle (7.35, 4.62);
+    \fill[softred] (7.35, 4.18) rectangle (15.80, 4.62);
+    \fill[pattern=north east lines, pattern color=barred!45] (7.35, 4.18) rectangle (15.80, 4.62);
+    \draw[barred!80, thick] (7.35, 4.18) rectangle (15.80, 4.62);
+    \node[font=\fontsize{5.9}{6.5}\selectfont, text=barred!90!black, fill=softred, inner sep=1.2pt] at (11.55, 4.40) {Ruled out by local coefficient test (Thm.~\ref*{thm:triangle})};
+
+    \node[anchor=east, font=\fontsize{6.5}{7.3}\selectfont] at (4.72, 3.74) {$b=5,\; d=18$, rk $4$ $(0,0,3,6,9)$};
+    \fill[priorpale] (4.90, 3.52) rectangle (7.35, 3.96);
+    \fill[softred] (7.35, 3.52) rectangle (15.80, 3.96);
+    \fill[pattern=north east lines, pattern color=barred!45] (7.35, 3.52) rectangle (15.80, 3.96);
+    \draw[barred!80, thick] (7.35, 3.52) rectangle (15.80, 3.96);
+    \node[font=\fontsize{5.9}{6.5}\selectfont, text=barred!90!black, fill=softred, inner sep=1.2pt] at (11.55, 3.74) {Ruled out by cyclic M\"obius (Thm.~\ref*{thm:triangle})};
+
+    \node[anchor=east, font=\fontsize{6.5}{7.3}\selectfont] at (4.72, 3.08) {$b=6,\; d=24$, rk $3$ $(2,6,12,0,0)$};
+    \fill[priorpale] (4.90, 2.86) rectangle (7.35, 3.30);
+    \fill[softred] (7.35, 2.86) rectangle (15.80, 3.30);
+    \fill[pattern=north east lines, pattern color=barred!45] (7.35, 2.86) rectangle (15.80, 3.30);
+    \draw[barred!80, thick] (7.35, 2.86) rectangle (15.80, 3.30);
+    \node[font=\fontsize{5.9}{6.5}\selectfont, text=barred!90!black, fill=softred, inner sep=1.2pt] at (11.55, 3.08) {Ruled out by triangle bound (Thm.~\ref*{thm:triangle}, every $g$)};
+
+    \node[anchor=east, font=\fontsize{6.5}{7.3}\selectfont] at (4.72, 2.42) {$b=12,\; d=60$, rk $3$ $(17,3,5)$};
+    \fill[priorpale] (4.90, 2.20) rectangle (12.25, 2.64);
+    \fill[barred!82] (12.25, 2.20) rectangle (15.80, 2.64);
+    \draw[barred!95!black, thick] (12.25, 2.20) rectangle (15.80, 2.64);
+    \node[font=\fontsize{5.9}{6.5}\selectfont\bfseries, text=white] at (14.02, 2.42) {Ruled out ($p=17$, Thm.~\ref*{thm:twelve})};
+
+    \node[anchor=east, font=\fontsize{6.5}{7.3}\selectfont] at (4.72, 1.76) {$b=20,\; d=108$, rk $4$ $(0,0,2,5,20)$};
+    \fill[priorpale] (4.90, 1.54) rectangle (7.35, 1.98);
+    \fill[opengray] (7.35, 1.54) rectangle (12.25, 1.98);
+    \draw[openborder, dashed] (7.35, 1.54) rectangle (12.25, 1.98);
+    \node[font=\fontsize{5.6}{6.2}\selectfont, text=openborder!85!black] at (9.80, 1.76) {bypassed};
+    \fill[barred!82] (12.25, 1.54) rectangle (15.80, 1.98);
+    \draw[barred!95!black, thick] (12.25, 1.54) rectangle (15.80, 1.98);
+    \node[font=\fontsize{5.9}{6.5}\selectfont\bfseries, text=white] at (14.02, 1.76) {Ruled out ($p=5$, Thm.~\ref*{thm:res-two})};
+
+    \node[anchor=east, font=\fontsize{6.5}{7.3}\selectfont] at (4.72, 1.10) {$b=60,\; d=348$, rk $4$ $(0,0,4,10,15)$};
+    \fill[priorpale] (4.90, 0.88) rectangle (12.25, 1.32);
+    \fill[barred!82] (12.25, 0.88) rectangle (15.80, 1.32);
+    \draw[barred!95!black, thick] (12.25, 0.88) rectangle (15.80, 1.32);
+    \node[font=\fontsize{5.9}{6.5}\selectfont\bfseries, text=white] at (14.02, 1.10) {Ruled out ($p=5$, Thm.~\ref*{thm:deg348})};
+
+    \draw[thick] (4.90, 0.72) -- (15.80, 0.72);
+    \draw[thick] (4.90, 0.72) -- (4.90, 4.82);
+    \node[anchor=north, font=\fontsize{6.3}{7.0}\selectfont] at (10.35, 0.44) {Also ruled out on $\PP^1$: all uniform distinct $p$-divisible ($p \in \{5, 7\}$, res.\ $\ge 2$) profiles with $b \le 15$ and mixed $(0,0,a_i,10,15)$ (Thm.~\ref*{thm:res-two})};
+  \end{scope}
+\end{tikzpicture}%
+}
+\caption{Fate of six principal $d = 6\chi$ extremal order arrays across local and non-Archimedean obstructions. \textbf{(a)}~Previously known bounds~\cite{BM86,Vol85,BB94,Gra26}: $5 \le B_4 \le 6$, with coordinate Wronskian inequalities stalling at $d = 6\chi$ and global realizability open across all six arrays. \textbf{(b)}~Proved here (Theorems~\ref{thm:num-opt}--\ref{thm:res-two}): triangle and cyclic tests rule out the three smallest models (Theorem~\ref{thm:triangle}); although the $12$- and $60$-mark models pass every subspace, triangle, and formal-germ test, $p$-adic Berkovich tree obstructions at $p = 17$ and $p = 5$ rule out all three surviving models on $\PP^1$ for arbitrary point placements.}
+\label{fig:berkovich-overview}
+\end{figure}
+
+In this paper, we analyze the local-to-global obstructions separating numerical order models at $d = 6\chi$ from actual algebraic curves (Figure~\ref{fig:berkovich-overview} and Table~\ref{tab:summary}). In Section~\ref{sec:num-opt}, we classify the full numerical optimum at multiplicative ranks $3$ and $4$, and we show that every constant-subspace Wronskian bound is automatic once $d/\chi \ge 5$ on a strict profile. In Section~\ref{sec:triangle}, we prove a global triangle logarithmic-differential inequality that excludes the $6$-mark bipyramid, the $6$-pair and $8$-triple optimal models, and the four-mark and cyclic five-mark extremal arrays. We also exhibit two genus-zero models ($b = 12, d = 60$ and $b = 60, d = 348$) that pass every Wronskian, triangle, and simultaneous formal-germ test.
+
+To rule out those surviving models on $\PP^1$, we turn to $p$-adic Berkovich trees~\cite{Ber90,BR10} in Sections~\ref{sec:twelve}--\ref{sec:res-two}. Combining exact divided Wronskian Gauss valuations, Frobenius derivative lifting, monochrome terminal clusters, signed Vandermonde ratios, and a tree-slope maximum principle, we exclude both surviving models together with broad families of distinct-row uniform and mixed $p$-divisible profiles on $\PP^1$. None of our arguments assumes symmetry, good reduction, or special point placements. In Appendix~\ref{app:spanning}, we prove monotonicity $B_{n+1} \ge B_n$ and span-independence for the geometric supremum $B_n$.
+
+Before stating our main results, we fix three terms. For a five-term circuit (or a $b \times 5$ nonnegative integer order matrix $M$ whose columns each sum to $d$), its \emph{multiplicative rank} is the affine dimension over $\QQ$ of the columns of $M$, which is equal to $\rk M - 1$. A row of $M$ is \emph{strict} if it has exactly two zeros and three distinct positive entries. A circuit is \emph{saturated} when $d = 6\chi$, in which case every row is strict.
+
+\newpage
+\subsection{Statement of main results}\label{sec:main-results}
+
+\begin{maintheorem}[Complete numerical optimum at ranks three and four]\label{thm:num-opt}
+For five-term order arrays ($n = 4$) of multiplicative rank $r \in \{3, 4\}$, we have the following:
+\begin{enumerate}
+\item Under the coordinate Wronskian inequalities~\eqref{eq:a10-basic}, the exact maximum of $d/\chi$ is $6$ in both ranks, even with all local greedy upward adjustments~\eqref{eq:a10-local}, integral orders, and genus $g = 0$. The minimum number of distinct normalized rows is $4$ in rank $3$ and $5$ in rank $4$, whereas the sharp maximum number of distinct strict order types is $30$ in rank $3$ and $60$ in rank $4$.
+\item Every strict profile satisfying~\eqref{eq:a10-basic} with $d/\chi \ge 5$ also satisfies every constant-subspace Wronskian inequality
+\[
+  \sum_P v_P(U) \le (\dim U)\,d + \binom{\dim U}{2}\chi,
+\]
+where $v_P(U)$ is the sum of adapted vanishing orders of the constant subspace $U$ at $P$ (Section~\ref{sec:subspace-tight}).
+\item On any strict profile with $d/\chi = 6$ satisfying~\eqref{eq:a10-basic} (equivalently, satisfying~\eqref{eq:a10-local}), at most $6$ pair inequalities and at most $8$ triple inequalities are tight simultaneously, and both bounds are separately sharp in rank $4$. In rank $3$, the same bound of $6$ tight pairs holds, and at most $7$ triple inequalities are tight simultaneously.
+\end{enumerate}
+\end{maintheorem}
+
+\begin{maintheorem}[Triangle logarithmic differentials and surviving models]\label{thm:triangle}
+Let $f_0, \dots, f_4$ be a five-term circuit on a smooth projective curve $C$ with strict order rows and $d > 5\chi$.
+\begin{enumerate}
+\item For any three labels $U, V, W$, let $n_U, n_V, n_W$ be the unnormalized triple overlaps of the triples complementary to $\{V, W\}, \{W, U\}, \{U, V\}$, and let $S_U, S_V, S_W$ be the sets of marks where $\{V, W\}, \{W, U\}, \{U, V\}$ are the two zero entries, with $m_P$ the least positive order at $P$. Let $R$ be the maximum multiplicity of a single local ratio among $\ord_P U/m_P$ ($P \in S_U$), $\ord_P V/m_P$ ($P \in S_V$), and $\ord_P W/m_P$ ($P \in S_W$) within a single one of $S_U, S_V, S_W$. Whenever the triangle ratio $\rho$ of~\eqref{eq:a11-tp} is nonconstant (including at $d = 6\chi$), we may count $R$ across all of $S_U \cup S_V \cup S_W$ (Section~\ref{sec:triangle-diffs}). Then we have
+\[
+  n_U + n_V + n_W + R \le 3\chi.
+\]
+Hence at $d = 6\chi$, at most $6$ triple bounds are tight simultaneously. In particular, the rank-$3$ bipyramid array $(2, 6, 12, 0, 0)$ is impossible in every genus, and both the $8$-triple and $6$-pair optimal models of Section~\ref{sec:num-opt} are excluded.
+\item On $\PP^1$, neither of the two rank-$3$ four-mark arrays~\eqref{eq:a10-four} has a realization, and no cyclic five-mark array with $d > 15$ and least positive order at least $2$ (including $(0, 0, 3, 6, 9)$) has a realization.
+\item The numerical maximum is still $6$ after we impose all quantitative triangle degree bounds, ramification budgets, $\rho = 1$ multiplicity bounds (for $\rho = t\alpha/dt$ in~\eqref{eq:a11-tp}), and simultaneous formal power-series germs at every mark. On $g = 0$, this is witnessed by the $12$-mark degree-$60$ rank-$3$ array $17 e_i + 3 e_j + 5 e_5$ and by the $60$-mark degree-$348$ rank-$4$ array permuting $(0, 0, 4, 10, 15)$.
+\end{enumerate}
+\end{maintheorem}
+
+\begin{table}[t!]
+\centering
+\caption{Summary of main results ($d = \deg L$, $\chi = 2g - 2 + |B|$, $B_n = \sup d/\chi$).}
+\label{tab:summary}
+\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lll@{\hspace{7pt}}lc@{}}
+\toprule
+\textbf{Model / Regime} & \textbf{Local status} & \textbf{Global result proved here} & \textbf{Method} & \textbf{Ref.} \\
+\midrule
+Rank $3$ \& $4$ optimal face & $d/\chi = 6$ ($30/60$ types) & Subspace bounds automatic & Linear face & \S\ref{sec:num-opt} \\
+Small models ($b=4,5,6$) & Subspace bounds & Ruled out ($b=6$ every $g$) & Triangle / cyclic & \S\ref{sec:triangle} \\
+$b=12, d=60$, rk $3$ $(17,3,5)$ & Pass triangle \& germs & Ruled out on $\PP^1$ (any pos.) & Berkovich $p=17$ & \S\ref{sec:twelve} \\
+General saturated $\PP^1$, res.\ $\ge 3$ & Subspace bounds & Rank $\le 2$; monochrome term. & Frobenius $p \ge 5$ & \S\ref{sec:berkovich} \\
+$b=60, d=348$, $(0,0,4,10,15)$ & Pass triangle \& germs & Ruled out on $\PP^1$ (any pos.) & Berkovich $p=5$ & \S\ref{sec:deg348} \\
+Uniform $p$-div.\ ($b \le 15$, res.\ $\ge 2$) & Subspace bounds & Distinct-row ruled out ($\PP^1$) & Berkovich $p=5,7$ & \S\ref{sec:res-two} \\
+$b=20, d=108$, $(0,0,2,5,20)$ & Subspace bounds & Distinct-row ruled out ($\PP^1$) & Berkovich $p=5$ & \S\ref{sec:res-two} \\
+Mixed $(0,0,a_i,10,15)$ & Subspace bounds & Distinct-row ($20, 30, 60$ mks) & Berkovich $p=5$ & \S\ref{sec:res-two} \\
+Spanning supremum $B_n$ & $2n-3 \le B_n \le \binom{n}{2}$ & $B_{n+1} \ge B_n$; span-indep. & Kummer cover & App.~\ref{app:spanning} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{maintheorem}[Twelve marks and reduction at seventeen]\label{thm:twelve}
+Let $P_{ij}$ ($1 \le i \neq j \le 4$) be twelve distinct points of $\PP^1$ over an algebraically closed field of characteristic zero, and let $F_1, \dots, F_5 \in H^0(\PP^1, \OO(60))$ have order row
+\[
+  17 e_i + 3 e_j + 5 e_5 \qquad \text{at } P_{ij}.
+\]
+Then no linear relation among $F_1, \dots, F_5$ has all five coefficients nonzero.
+\end{maintheorem}
+
+\begin{maintheorem}[Berkovich Gauss rank and monochrome terminals]\label{thm:berkovich}
+Let $f_0, \dots, f_4 \in H^0(\PP^1, \OO(d))$ be a saturated five-term circuit with $d = 6(b - 2)$, $b$ distinct marks, and strict sorted rows $(0, 0, a, b', c)$. Suppose that a prime $p \ge 5$ divides two positive entries in every row, while the third entry (which we call the \emph{color} of the mark) has residue in $[3, p - 1]$ modulo $p$. Suppose also that $c < p^{s_P}$ at every mark, where we set
+\[
+  s_P := v_p\bigl(a b' c(b' - a)(c - a)(c - b')\bigr).
+\]
+\begin{enumerate}
+\item In any chart over a $p$-adic number field where at least one mark is separated, we find that the five individually Gauss-normalized reductions have rank at most $2$ over $p$-th powers. Thus in any residual direction, we see that the column order sums lie in at most $2$ residue classes modulo $p$.
+\item On the Berkovich tree of the marked line, let $T$ be any terminal cluster of at least $2$ marks that have distinct finite reductions while all other marks, if any, reduce to $\infty$. Then we show that $T$ is monochrome. Hence bad reduction holds at every place over $p$ whenever at least two colors occur, and no such curve exists if no color repeats.
+\item For the $60$-mark array that permutes $(0, 0, 4, 10, 15)$ at $p = 5$, we show that every terminal vertex has $4 \le t \le 12$ single marks of one color, that all four ordinary (non-color) labels are active in our reduced linear relation, that its neighbor has no single mark, and that at least two nonterminal vertices hold single marks.
+\end{enumerate}
+\end{maintheorem}
+
+\begin{maintheorem}[Degree-348 exclusion for arbitrary placements]\label{thm:deg348}
+Let sixty distinct points of $\PP^1$ over an algebraically closed field of characteristic zero carry once each the sixty permutations of the order row $(0, 0, 4, 10, 15)$. Then we show that the five degree-$348$ forms fixed up to scale by these columns have no linear relation in which all five coefficients are nonzero.
+\end{maintheorem}
+
+\begin{maintheorem}[Branching exclusions at exceptional residue at least two]\label{thm:res-two}
+Let $N$ distinct points of $\PP^1$ support a saturated five-term circuit of degree $6(N - 2)$ in characteristic zero. Suppose that a prime $p \ge 5$ divides two positive orders in every row and that the third order has residue $r_P \in [2, p - 1]$ modulo $p$, where we take $r_P = r$ constant in parts~\textup{(1)}, \textup{(2)}, and~\textup{(4)}, and we take $r_P = a_i \in \{2, 3, 4\}$ depending only on the color column $i$ in part~\textup{(3)}.
+\begin{enumerate}
+\item For a common sorted row, suppose that a set $C_1$ of at least $3$ colors each occurs at only one mark. Then we obtain $N \ge (r + 1)|C_1|$, even if other rows repeat. In particular, we rule out the $12$-mark array $(0, 0, 4, 7, 14)$ at $p = 7$.
+\item For a common sorted row with distinct permutations, we show that no curve exists for $N \le 15$, and that no curve exists for any $N$ when both divisible orders are at least $2p$.
+\item We also show that the same large-order exclusion holds for distinct rows $(0, 0, a_i, 10, 15)$ with $a_i \in \{2, 3, 4\}$ depending only on the color column $i$. In particular, we rule out the uniform $20$-, $30$-, and $60$-mark profiles.
+\item We show that no $20$-mark distinct-permutation array of $(0, 0, 2, 5, 20)$ (of degree $108$) has a realization on $\PP^1$.
+\end{enumerate}
+\end{maintheorem}
+
+\begin{maintheorem}[Monotonicity and span-independence of $B_n$]\label{thm:spanning}
+For every integer $n \ge 2$, we prove that the geometric supremum $B_n$ satisfies $B_{n+1} \ge B_n$. We also prove that every nondegenerate curve in the $(n+1)$-term sum hyperplane over an algebraically closed field of characteristic zero satisfies $d/\chi \le B_n$, regardless of its linear span.
+\end{maintheorem}
+
+\subsection{Logical scope and conventions}\label{sec:scope}
+
+In all proofs below, we use only algebraic and non-Archimedean geometry, and we make no symmetry, good-reduction, or computer hypotheses. The exact value of $B_4 \in [5, 6]$ is still open at ranks $3$ and $4$. Here we show that the main local and formal-germ models at $d/\chi = 6$ give no curve with $d/\chi > 5$. Throughout, we count marks on the source curve $C$, and we take all boundary divisors to be reduced unless we write multiplicities. In Section~\ref{sec:res-two}, we write $N$ for the number of marks $b$ so that the condition $N \mid 60$ is clear.
+
+\section{The numerical optimum at ranks three and four}\label{sec:num-opt}
+
+In this section, we prove Theorem~\ref{thm:num-opt}. First we set up the linear problem and describe its full optimal face. Then we build the sharp witnesses and count the maximum number of strict order types, and we deduce all constant-subspace bounds and simultaneous tightness counts.
+
+\subsection{Precise numerical model}\label{sec:precise-model}
+
+Let $M$ be a $b \times 5$ matrix of nonnegative integers whose five columns each sum to $d > 0$, such that every row has at least two zeros and at least one positive entry. We set $\chi := 2g - 2 + b > 0$ and $D := d/\chi$. Since all five columns lie on the hyperplane where the entry sum is $d > 0$, we define the multiplicative rank $r$ to be their affine dimension over $\QQ$, which is equal to $\rk M - 1$.
+
+For any nonempty subset $J \subseteq \{1, \dots, 5\}$ of columns, we let $h_J$ be the sum over the normalized rows of $M/\chi$ of the minimum entry on $J$. Setting $I = J^c$, we write the coordinate-subspace Wronskian inequalities as
+\begin{equation}\label{eq:a10-basic}
+  h_i = D \le 6, \qquad h_{ij} \le 3, \qquad h_{ijk} \le 1.
+\end{equation}
+Thus half the $\ell^1$-distance between columns $i$ and $j$ is $D - h_{ij} \ge D - 3$.
+
+Before we divide by $\chi$, we also impose the local greedy upward shifts. Given a subset $I$ of size $j \in \{2, 3, 4\}$ and a mark $P$, we read off the $j$ entries of $I$ in row $P$. If every zero of row $P$ lies in $I$, we replace one zero by $\min_{m \notin I} M_{P, m}$. We sort the resulting list as $w_1 \le \dots \le w_j$, we set $u_1 := w_1$ and $u_i := \max(w_i, u_{i-1} + 1)$ for $i \ge 2$, and we impose
+\begin{equation}\label{eq:a10-local}
+  \sum_{P \in B} \sum_{i=1}^j u_i(P, I) \le j d + \binom{j}{2}\chi.
+\end{equation}
+At Taylor degree $k$, we project onto $I$ the zero-sum vectors of order at most $k$, and we obtain a space of dimension
+\[
+  \#\{m \in I : M_{P, m} \le k\} - \mathbf{1}_{\{\min_{m \notin I} M_{P, m} > k\}} = \#\{i : w_i \le k\}.
+\]
+Since at most one vector enters at each degree, we see that the adapted orders are at least $u_i$, and generic formal germs that satisfy the sum relation attain them at once.
+
+At $D = 6$, all five $4$-column inequalities ($j = 4$) are tight. Hence we see that every row is \emph{strict}, with two zeros and three distinct positive entries. Otherwise, after we replace one zero, the $4$-column list repeats an entry and gives a positive upward shift. On the other hand, on a strict row no subset $I$ needs any shift, so on strict profiles we see that~\eqref{eq:a10-basic} and~\eqref{eq:a10-local} are equivalent.
+
+\subsection{The full optimal face}\label{sec:optimal-face}
+
+We call a chain of a triple $T$, a pair $P \subset T$, and a singleton $\{i\} \subset P$ a strict flag. On any strict row, we have a unique indicator sum
+\begin{equation}\label{eq:a10-flag}
+  A\,\mathbf{1}_T + B\,\mathbf{1}_P + C\,\mathbf{1}_i, \qquad A, B, C > 0,
+\end{equation}
+whose positive entries are $A$, $A + B$, and $A + B + C$. When we sum $A$ over all rows with triple $T$, we get $a_T$. In the same way, we sum $B$ over rows with pair $P$ to define $b_P$, and we sum $C$ over rows with top label $i$ to define $c_i$. Since $\min_{m \in J}$ counts the layers whose sets contain $J$, we see that the normalized bounds~\eqref{eq:a10-basic} at $D = 6$ are equivalent to
+\begin{equation}\label{eq:a10-face}
+  0 \le a_T \le 1, \qquad
+  0 \le b_P \le 3 - \sum_{T \supset P} a_T, \qquad
+  c_i = 6 - \sum_{P \ni i} b_P - \sum_{T \ni i} a_T \ge 0,
+\end{equation}
+where the weights are positive on used flags and zero on unused flags. We say that a triple is tight when $a_T = 1$, and that a pair is tight when $b_P = 3 - \sum_{T \supset P} a_T$. Rank $4$ means that the rows span a $5$-dimensional space, so $\rk M = 5$. Rank $3$ means that $\rk M = 4$ and that there is a nonzero vector $\lambda = (\lambda_1, \dots, \lambda_5)$ with $\sum_{m=1}^5 \lambda_m = 0$ such that every used row satisfies
+\begin{equation}\label{eq:a10-rk3}
+  A\,\lambda(T) + B\,\lambda(P) + C\,\lambda_i = 0, \qquad \lambda(U) := \sum_{m \in U} \lambda_m.
+\end{equation}
+For each rank-$3$ witness below, we check $\rk M = 4$ by hand.
+
+Given any rational strict profile that solves~\eqref{eq:a10-flag}--\eqref{eq:a10-rk3}, we clear denominators by a large even integer so that $\chi = 2g - 2 + b$ holds with an integer $g \ge 0$. If $b$ is odd, we split one row into two equal halves, and this keeps~\eqref{eq:a10-basic} and the rank unchanged. We also split any row into nearby positive rows on the same flag to get continuous families and as many distinct row rays as we want in both ranks. In rank $3$, we note that~\eqref{eq:a10-rk3} still leaves a $2$-dimensional positive slice before we fix the row scale.
+
+\subsection{Sharp witnesses and order-type maxima}\label{sec:witnesses}
+
+We now prove the minimum row counts and sharp maximum strict order-type counts in Theorem~\ref{thm:num-opt}(1).
+
+\smallskip
+\noindent\emph{Minimum row counts.}
+Any array of rank $r$ has at least $r + 1$ distinct row directions. In rank $3$, we take $g = 0$, $b = 4$, $\chi = 2$, and the four rows (with indices modulo $4$ on the first four columns)
+\begin{equation}\label{eq:a10-four}
+  (12 - a)e_i + a e_{i+1} + 3 e_5, \qquad a \in \{1, 2\}.
+\end{equation}
+Here column $5$ is the average of the first four columns, which are independent by strict diagonal dominance. Every column sums to $12$. Ordinary pairs overlap in at most $a$, pairs involving column $5$ overlap in $3 + a \le 5 < 6$, and triples overlap in at most $a \le 2$.
+
+In rank $4$, we take $g = 0$, $b = 5$, $\chi = 3$, and the five cyclic shifts of
+\begin{equation}\label{eq:a10-five}
+  (0, 0, 3, 6, 9).
+\end{equation}
+Here we have $d = 18$, adjacent pairs overlap in $9$, nonadjacent pairs overlap in $3$, and consecutive triples overlap in $3$ (the remaining triple overlaps are $0$). When we factor out $3x^2$ from the circulant generating polynomial, we are left with a rational quadratic nonzero at $1$. Such a quadratic is nonzero at every primitive fifth root of unity, so the circulant has rank $5$.
+
+\smallskip
+\noindent\emph{Rank four with all $60$ strict types.}
+There are $\binom{5}{3} \cdot 3 \cdot 2 = 60$ strict flags. On $g = 0$, $b = 60$, and $\chi = 58$, we take all sixty permutations of $(0, 0, 4, 10, 15)$. Then we have column sums $d = 348 = 6 \cdot 58$, pair overlaps $60(2\cdot 4 + 10)/10 = 108 < 174$, and triple overlaps $60 \cdot 4/10 = 24 < 58$, and we have full rank $5$.
+
+\smallskip
+\noindent\emph{Sharp upper bound $30$ in rank three.}
+Since equal columns violate~\eqref{eq:a10-basic}, we see that the vector $\lambda$ has both signs and at least three nonzero entries, and that every used triple has entries of both signs. If a triple has one zero entry in $\lambda$, then the ratio of its other two entries is fixed and is not $1$ by strictness. Hence we have at most $3$ slots for the third order.
+
+Suppose that a triple has nonzero entries $(a, b, -c)$ with $a, b, c > 0$. Then positive orders $x, y$ on the first two slots fix the third order as
+\[
+  z = \frac{ax + by}{c}.
+\]
+As $x/y$ varies over $(0, \infty)$, we see that the strict order changes only at $x = y$, at $x = z$ when $c > a$, and at $y = z$ when $c > b$. Thus we obtain at most
+\begin{equation}\label{eq:a10-crossings}
+  2 + \mathbf{1}_{c > a} + \mathbf{1}_{c > b}
+\end{equation}
+strict types, and only $2$ when $c = a + b$. Up to sign flip, the counts $(n_+, n_-, n_0)$ of positive, negative, and zero entries in $\lambda$ are
+\[
+  (1, 2, 2), \qquad (1, 3, 1), \qquad (1, 4, 0), \qquad (2, 2, 1), \qquad (2, 3, 0).
+\]
+Since we get at most $4$ types per zero-free mixed triple and $3$ per mixed triple with a zero, we bound the first four cases by $16, 21, 24, 28$.
+
+For $(2, 3, 0)$, we have $9$ mixed triples, and they give $18$ base types in~\eqref{eq:a10-crossings}. For each of the $6$ positive-negative pairs, we compare $|\lambda_i|$ and $|\lambda_j|$. If $|\lambda_i| > |\lambda_j|$, then we get at most one crossing for each of the $2$ choices of a second negative label. If $|\lambda_j| > |\lambda_i|$, then we get at most $1$ crossing since only one other positive exists, while equality gives $0$. Hence we get at most $12$ extra crossings, so at most $30$ strict types occur.
+
+To get all $30$ types on genus $g = 0$, we set $\lambda := (3, 3, -2, -2, -2)$, $b = 30$, $\chi = 28$, and $d = 168 = 6 \cdot 28$. Each triple with two positives has $2$ orders, and each triple with one positive and two negatives $(x, y)$ has positive entry $z = 2(x + y)/3$ and $4$ orders. We take:
+\begin{itemize}
+\item the $12$ single-positive rows with $20$ on a positive column and $(29, 1)$ on an ordered pair of negative columns,
+\item the $12$ single-positive rows with $6$ on a positive column and $(4, 5)$ on an ordered pair of negative columns, and
+\item the $6$ two-positive rows with $(1, 3)$ on the ordered pair of positive columns and $6$ on a negative column.
+\end{itemize}
+Every row is orthogonal to $\lambda$ and has a distinct strict order type, so we get all $30$ types. Each column sums to $168$, every pair overlap is at most $64 < 84 = 3\chi$, and every triple overlap is at most $10 < 28 = \chi$. From row differences within sign classes and one row, we see that $\rk M = 4$ (so the multiplicative rank is $3$).
+
+For the same $\lambda = (3, 3, -2, -2, -2)$, we also take the $6$ sign-class permutations of
+\begin{equation}\label{eq:a10-bipyramid}
+  (2, 6, 12, 0, 0)
+\end{equation}
+on $g = 0, b = 6, \chi = 4$. Then we have $d = 24$, tight positive-pair overlap $12$, tight triple overlaps $4$ on all three triples that contain both positives, mixed-pair overlaps $8$, and rank $4$. Here our five columns form a triangular bipyramid, unlike the tetrahedron-plus-interior-point array of~\eqref{eq:a10-four}.
+
+\subsection{Constant-subspace inequalities and simultaneous tightness}\label{sec:subspace-tight}
+
+\begin{proof}[Proof of Theorem~\ref{thm:num-opt}(2)]
+Let $V$ be the $4$-dimensional space spanned by $e_1, \dots, e_5$ with $\sum_{m=1}^5 e_m = 0$. On a strict row, if we omit either unit, the remaining orders are distinct. Hence, at each positive level, the vanishing subspace is $V_S := \mathrm{span}\{e_m : m \in S\}$ for the subset $S$ still present. Let $w_S$ be the total normalized layer width for $S$ across all rows, so that
+\[
+  \sum_{S \supseteq J} w_S = h_J, \qquad \sum_S |S| w_S = 5D.
+\]
+For any $j$-dimensional subspace $U \subseteq V$, its normalized adapted-order sum is $\frac{1}{\chi}\sum_P v_P(U) = \sum_S w_S \dim(U \cap V_S)$. Writing $q_m$ for the image of $e_m$ in $V/U$, we have
+\begin{equation}\label{eq:a10-subspace}
+  \sum_S w_S \dim(U \cap V_S) = 5D - \sum_S w_S \rk\{q_m : m \in S\},
+\end{equation}
+and we want to show that the left-hand side is at most $jD + \binom{j}{2}$.
+
+For $j = 4$, this bound is simply $D \le 6$. For $j = 1$, a generator of $U$ partitions $\{1, \dots, 5\}$ into classes of equal coefficients, and it lies in $V_S$ if and only if $S^c$ is contained in a single class. Thus the left-hand side of~\eqref{eq:a10-subspace} is the sum over classes of $h_{\text{complement}}$, where any complement of size at least $4$ contributes $0$. If a class has size $4$, we obtain $D$. If a class has size $3$ (partitions $(3, 2)$ or $(3, 1, 1)$), we obtain at most $3 + 1 = 4 \le D$. If every class has size at most $2$, we obtain at most $2 \le D$.
+
+For $j \in \{2, 3\}$, we set $l := 4 - j \in \{1, 2\}$. Suppose first that there is a circuit of $l + 1$ projected vectors $q_m$ of rank $l$, so that every $l$ of them are linearly independent. Then the rank is lowered by $1$ only when all $l + 1$ indices belong to $S$. By~\eqref{eq:a10-basic}, we therefore have
+\[
+  \sum_S w_S \rk\{q_m : m \in S\} \ge (l + 1)D - \binom{j}{2},
+\]
+and inserting this into~\eqref{eq:a10-subspace} yields the bound we want.
+
+When $l = 1$, there exist two nonzero vectors $q_m$, since $\sum q_m = 0$. When $l = 2$, if there is no $3$-circuit, then the nonzero $q_m$ lie along two distinct directions, and each direction occurs at least twice since $\sum q_m = 0$. Picking one pair on each direction, we see from~\eqref{eq:a10-basic} that the weighted projected rank is at least
+\[
+  2(2D - 3) = 4D - 6 \ge 3D - 1,
+\]
+since $D \ge 5$. This proves part~(2).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:num-opt}(3)]
+At $D = 6$, we set $\delta_T := 1 - a_T \ge 0$, $l_P := 3 - h_P \ge 0$, and $E_i := \sum_{T \ni i} \delta_T$. From~\eqref{eq:a10-face}, we have
+\begin{equation}\label{eq:a10-slack}
+  l_P = \sum_{T \supset P} \delta_T - b_P, \qquad \sum_{P \ni i} l_P = E_i + c_i.
+\end{equation}
+We call a pair with $l_P > 0$ a \emph{slack edge}. If a vertex $i$ lies on at most one slack edge, then we have $c_i = 0$. Indeed, a single incident value $l_P$ is at most $E_i$, and equality holds only when $b_P = 0$ and every positive $\delta_T$ at $i$ is supported on triples containing $P$.
+
+Suppose three vertices had slack degree at most $1$. On their triple $T$, none of the three vertices would supply a singleton layer, so we would have $a_T = 0$ and $\delta_T = 1$. Each of the three vertices would then have its unique slack edge inside $T$, which is impossible on three vertices. Hence at least three vertices have slack degree at least $2$. If there were three or fewer slack edges in total, they would form a triangle together with two isolated vertices; then any triple containing both isolated vertices would be saturated with no available pair layer. Thus at least $4$ pairs are slack, and at most $6$ pairs are tight.
+
+To see that $6$ tight pairs are sharp, we set
+\[
+  l_P = \frac{7}{4} \quad \text{on the $4$-cycle } (1, 2, 3, 4), \qquad c_i = \frac{1}{2} \quad (1 \le i \le 4),
+\]
+we set $a_T = 1$ on the $6$ triples containing $5$ and $a_T = 0$ elsewhere, and we set $b_P = 2 - l_P$ on pairs avoiding $5$.
+
+For triples, every triple contains a pair with positive deficit sum in~\eqref{eq:a10-slack}, or else we would have $a_T = 1$ with no pair layer. Hence at least two triples satisfy $\delta_T > 0$, so at most $8$ triples are tight. For sharpness, we set $a_T = 0$ on $\{1, 2, 3\}$ and $\{1, 4, 5\}$ and $a_T = 1$ elsewhere, we set $b_P = 1/10$ on the $6$ pairs of those two triangles, and we take $c_1 = 8/5$ with $c_i = 4/5$ for $i \ge 2$. In both constructions, every positive triple contains a positive pair and every positive pair contains a positive singleton, so we can distribute the totals positively on compatible strict flags. If we split each used flag into three rows with layer proportions $2 : 1 : 1$ and rotate the doubled layer, we obtain rank $4$ and integral scaling.
+
+In rank $3$, eight tight triples are impossible, since only the signatures $(2, 2, 1)$ and $(2, 3, 0)$ admit $8$ mixed triples. In signature $(2, 3, 0)$ with positives $\{1, 2\}$ and negatives $\{3, 4, 5\}$, the triple $\{3, 4, 5\}$ is deficient. If the second deficient triple contained only one positive, say $\{1, 3, 4\}$, then the saturated triple $\{1, 2, 5\}$ would share no pair with either deficient triple, so it would have no available pair layer.
+
+Hence, in either signature, the second deficient triple contains both positives, and therefore it cannot cover every triple with two positives and one negative. We choose a saturated triple $T$ with two positives and one negative outside that deficient triple. Since its only available pair layer is the positive pair, both positive orders are strictly larger than the negative order. On the other hand, the total positive and negative masses in $\lambda$ are equal, so we contradict~\eqref{eq:a10-rk3}.
+\end{proof}
+
+\section{Triangle logarithmic differentials and simultaneous formal germs}\label{sec:triangle}
+
+In this section, we prove Theorem~\ref{thm:triangle}. We derive a global order bound from actual sections on a curve, we rule out the small rational arrays, and we build our two main surviving models.
+
+\subsection{The three logarithmic differentials and global order bound}\label{sec:triangle-diffs}
+
+Let $f_0, \dots, f_4$ be a five-term circuit on $C$ with strict rows and $d > 5\chi$. We pick three sections $U, V, W$ and call the other two $A, B$. We let $S$ be the marked set, and we let $m_P$ be the least positive order in row $P$. We write $S_U$ for the set of marks where $V$ and $W$ have order $0$, and we define $S_V$ and $S_W$ in the same cyclic way. These three sets are pairwise disjoint. When we set
+\[
+  n_U := \sum_{P \in S_U} m_P \qquad (\text{and cyclically } n_V, n_W),
+\]
+we get the unnormalized triple overlap of $(A, B, U)$. We define rational functions and logarithmic forms by
+\begin{equation}\label{eq:a11-tp}
+  x := \frac{U}{W}, \quad y := \frac{V}{W}, \quad
+  \alpha := \dlog x, \quad \beta := \dlog y, \quad
+  t := \frac{\beta}{\beta - \alpha}, \quad \rho := \frac{t\alpha}{dt} = \frac{(t - 1)\beta}{dt}.
+\end{equation}
+If $S_U \cup S_V \cup S_W = \emptyset$, then Theorem~\ref{thm:triangle}(1) is vacuous. Otherwise, we relabel so that $S_U \neq \emptyset$. At $P \in S_U$, we see that $\alpha$ has nonzero residue while $\beta$ has residue $0$. Hence $\alpha$ and $\beta$ are not proportional, and $t$ is nonconstant.
+
+At any $P \in S_U$, strictness shows that
+\[
+  \ord_P(y + 1) = \ord_P\Bigl(-\frac{U + A + B}{W}\Bigr) = m_P.
+\]
+In the logarithmic frame, we find that $\beta$ and hence $t$ vanish to order $m_P$. In the same way, we see that $t - 1$ has order $m_P$ on $S_V$ and that $t$ has pole order $m_P$ on $S_W$. No other mark maps to $\{0, 1, \infty\}$, since no other two orders among $U, V, W$ are equal. Since $t$ is a ratio of two sections of $K_C(S)$, we have $h := \deg t \le \chi$, and there is a common zero divisor $Z$ of degree $\chi - h$ disjoint from $S$.
+
+When we compare residues, we see that $\rho$ is regular at every special mark and that it takes the positive rational values
+\begin{equation}\label{eq:a11-pvals}
+  \rho(P) = \frac{\ord_P U}{m_P} \;\; (P \in S_U), \qquad
+  \rho(P) = \frac{\ord_P V}{m_P} \;\; (P \in S_V), \qquad
+  \rho(P) = \frac{\ord_P W}{m_P} \;\; (P \in S_W).
+\end{equation}
+At an unmarked point $Q$, from $\beta = t(\beta - \alpha)$ we get $\ord_Q(\alpha) = \ord_Q(Z)$ when $t(Q) \neq 1$, and we get $\ord_Q(\beta) = \ord_Q(Z)$ when $t(Q) = 1$. Since we have $\rho = \alpha / \dlog t$ (and $\rho = \beta / \dlog(t - 1)$ over $1$), we see that $\rho$ vanishes to order $1 + \ord_Q Z$ at any unmarked point over $\{0, 1, \infty\}$, and to order at most $\ord_Q Z$ elsewhere off $S$.
+
+At any remaining mark $P \notin S_U \cup S_V \cup S_W$, we see from strictness that $t(P) \notin \{0, 1, \infty\}$ and that $\alpha$ has a simple pole while $dt$ is regular, so $\rho$ has a pole at $P$. Since at most $h - n_i$ unmarked points lie in each special fiber, whenever $\rho$ is nonconstant we have
+\begin{equation}\label{eq:a11-degp}
+  \deg \rho \le (\chi - h) + \sum_{i \in \{U,V,W\}} (h - n_i) = \chi + 2h - n_U - n_V - n_W \le 3\chi - n_U - n_V - n_W.
+\end{equation}
+
+\begin{lemma}[Constant-$\rho$ dichotomy]\label{lem:const-p}
+If $\rho$ is constant and $d > 5\chi$, then $\rho$ is an odd integer with $\rho \ge 9$, $h \le 5\chi/(\rho - 1)$, and $d \le 5\rho\chi/(\rho - 1) \le 45\chi/8$.
+\end{lemma}
+
+\begin{proof}
+If $\rho$ is constant, it is nonzero. Hence the divisors of $x$ and $y$ are supported entirely on the fibers of $t$ over $\{0, 1, \infty\}$, no unmarked point lies in those fibers, and no mark lies outside them. Thus $U, V, W$ have disjoint zero divisors equal to $\rho$ times the three fibers, so $d = \rho h$. Since $h \le \chi$ by logarithmic Riemann--Hurwitz, the assumption $d > 5\chi$ implies $\rho > 5$.
+
+We write $\rho = m/k$ in lowest terms with $k > 0$, so $y^k = c(t - 1)^m$. Choosing integers $a, b$ with $am + bk = 1$, we rescale $y$ by a nonzero constant (which preserves constancy on $t^{-1}(0)$) and set $v := y^a(t - 1)^b$. Then we have
+\[
+  v^k = t - 1, \qquad y = v^m.
+\]
+Since $v \colon C \to \PP^1$ is surjective and $v^{-1}(\zeta) \subset t^{-1}(0)$ for every $k$-th root $\zeta$ of $-1$, the sum relation implies that $v^m$ is constant on $t^{-1}(0)$. Hence $\zeta^m$ is independent of $\zeta$, and from $\gcd(m, k) = 1$ we obtain $k = 1$.
+
+For integer $\rho$, we have $x = c_1 t^\rho$ and $y = c_2(t - 1)^\rho$. Evaluating at $t = 0, 1, \infty$, we find $c_2(-1)^\rho = -1$, $c_1 = -1$, and $c_1/c_2 = -1$, so $\rho$ is odd. If $\rho = 7$, then we have
+\[
+  1 - t^7 + (t - 1)^7 = -7t(t - 1)(t^2 - t + 1)^2.
+\]
+All marks lie over $\{0, 1, \infty\}$, so $W, A, B$ are units over $t^2 - t + 1 = 0$. At a point of ramification index $e$ there, we have $\ord(1 + A/B) = 2e$, so $\dlog(A/B)$ vanishes to order $2e - 1 \ge e$. Summing over the two fibers, we obtain $\chi \ge 2h$, which contradicts $7h > 5\chi$. Thus $\rho \ge 9$ is odd.
+
+On $\PP^1_t$, the ordinary Wronskian of $1, t^\rho, (t - 1)^\rho$ is a nonzero constant times $t^{\rho-2}(t-1)^{\rho-2}$. When we pull back along $t \colon C \to \PP^1_t$, at any unmarked ramification point of index $e \ge 2$ the subsystem $(W, U, V)$ has adapted orders $(0, e, 2e)$, and the fourth distinct order in the full $4$-dimensional span is at least $1$. Hence the full Wronskian incurs unmarked ramification at least $3e - 5 \ge e - 1$. Using $\sum_{Q \notin S}(e_Q(t) - 1) = \chi - h$ and $\sum_{Q \notin S} \ord_Q(W_4) = 6\chi - d$, we sum over unmarked ramification points to obtain
+\[
+  6\chi - d \ge \chi - h \quad \Longrightarrow \quad h \le \frac{5\chi}{\rho - 1}, \qquad d = \rho h \le \frac{5\rho\chi}{\rho - 1} \le \frac{45\chi}{8}. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:triangle}(1)]
+If $\rho$ is nonconstant, then any single value occurring $R$ times in~\eqref{eq:a11-pvals} (even across all three sets $S_U, S_V, S_W$) contributes at least $R$ points to one fiber of $\rho$. By~\eqref{eq:a11-degp}, we therefore have $R \le \deg \rho \le 3\chi - n_U - n_V - n_W$. If $\rho$ is constant, then we have $n_U = n_V = n_W = h$ and $R \le h$, and Lemma~\ref{lem:const-p} yields $h \le 5\chi/8$, so
+\[
+  n_U + n_V + n_W + R \le 4h \le \frac{5\chi}{2} < 3\chi.
+\]
+
+At $d = 6\chi$, Lemma~\ref{lem:const-p} rules out constant $\rho$. We form a graph on the five labels by joining $i$ and $j$ with an edge whenever the complementary triple overlap is $\chi$. By Theorem~\ref{thm:triangle}(1), this graph has no triangle: if $n_U = \chi > 0$, then $S_U \neq \emptyset$, so $R \ge 1$. On each edge, the sum of endpoint degrees is at most $5$. By Cauchy--Schwarz, we have $4e^2/5 \le 5e$, so $e \le 6$ (Tur\'an's theorem on $5$ vertices). Thus we exclude the $8$-triple optimal model of Section~\ref{sec:subspace-tight}, which has $8 > 6$ edges, and the $6$-pair optimal model of Section~\ref{sec:subspace-tight}, whose $6$ saturated triples have complementary pairs forming $K_4$ on four labels. We also exclude the bipyramid~\eqref{eq:a10-bipyramid} in every genus (including arbitrary proportional row splittings), since the last three labels form a saturated triangle.
+\end{proof}
+
+\subsection{Elimination of small rational arrays}\label{sec:small-exclusions}
+
+\begin{proof}[Proof of Theorem~\ref{thm:triangle}(2)]
+We first consider the two four-mark rank-$3$ arrays~\eqref{eq:a10-four} on $\PP^1$ ($g = 0$, $d = 12$). Placing $P_0, P_1, P_2, P_3$ at $\infty, 0, 1, w$, we see that at $\infty$ the two unit columns ($2$ and $3$) are, up to nonzero scalars,
+\[
+  z^a (z - 1)^{12 - a}, \qquad (z - 1)^a (z - w)^{12 - a}.
+\]
+Meanwhile, column $1$ is $z^{12 - a}$, column $5$ has order $3$ at $\infty$, and column $4$ has order $12 - a$. When $a = 2$, cancelling the leading terms at $\infty$ yields $10 = 2 + 10w$, so $w = 4/5$. When $a = 1$, column $1$ is a pure monomial, so the $z^{10}$ coefficients match as well; hence we obtain $55 = 11w + 55w^2$, or
+\[
+  5w^2 + w - 5 = 0.
+\]
+Under cyclic rotation of the four marks, $w$ is replaced by $w/(w - 1)$, and both equations are invariant. For $a = 2$, we have $w = 4/5 \neq -4 = w/(w - 1)$. For $a = 1$, the rotated equation is $w^2 + 9w - 5 = 0$. Eliminating $w^2$, we obtain $w = 5/11$, which satisfies neither quadratic.
+
+Next we consider any five-mark rational circuit of degree $d > 15$ whose rows are cyclic shifts under simultaneous $5$-cycles of marks and labels, with least positive order at least $2$. Since the Wronskian budget is $18 - d \le 2$, every row is strict. After choosing a generator that makes the two unit labels adjacent, we have orders $(0, 0, A, B, C)$ at $P_i$ in columns $i, \dots, i + 4$, with distinct integers $A, B, C \ge 2$. We normalize $(P_i, P_{i+1}, P_{i+2}, P_{i+3}, P_{i+4})$ to $(\infty, 0, 1, x_i, y_i)$. Then the ratio of the two unit columns $i, i + 1$ has orders $(C, B - C, A - B, -A)$ at $(0, 1, x_i, y_i)$. Since the other three sections vanish to order at least $2$ at $\infty$, the linear term at $\infty$ is zero:
+\[
+  (B - C) + (A - B) x_i - A y_i = 0.
+\]
+If we re-normalize $(y_i, \infty, 0)$ to $(\infty, 0, 1)$, we obtain $x_{i-1} = y_i / (y_i - 1)$. Thus we have $x_{i-1} = T(x_i)$ for a single invertible M\"obius map $T \in \mathrm{PGL}_2(\QQ)$, which is invertible since $A \neq B$ and $A \neq 0$. If the orbit had exact period $5$, then $T^5$ would fix at least three points, so $T$ would have order $5$ in $\mathrm{PGL}_2(\QQ)$. However, $\mathrm{tr}^2/\det$ of a representative would then be $2 + \zeta_5 + \zeta_5^{-1} \notin \QQ$, a contradiction.
+
+Therefore all $x_i$ are equal, and all $y_i$ are equal. Hence the M\"obius map advancing the first three marks advances all five marks, and since divisors determine section classes, it induces an order-$5$ symmetry of the five-section tuple. We embed the finitely generated subfield of the data into $\CC$, and we place the marks at the fifth roots of unity. By uniqueness of the sum relation, this symmetry scales the five sections by a fifth root of unity, so the two unit terms at $z = 1$ have equal modulus. On the other hand, the four chords from $1$ have two distinct lengths $L > S$, so we find $(L/S)^{\pm(A-C)} = 1$. Hence $A = C$, contradicting strictness. In particular, this rules out~\eqref{eq:a10-five}.
+\end{proof}
+
+\subsection{Stronger triangle tests and simultaneous formal germs}\label{sec:surviving-models}
+
+Permutations of $(U, V, W)$ permute $\{0, 1, \infty\}$ via $t$ and keep $\rho$ unchanged. We write $J := S_U \cup S_V \cup S_W$, $n := n_U + n_V + n_W$, $h := \deg t \le \chi$, and $q := \deg \rho \le 3\chi - n$. At any nonspecial mark $P \notin J$, we have $t(P) \notin \{0, 1, \infty\}$, and $\rho$ has a pole of order equal to the local index of $t$ at $P$. At a special mark $P \in J$ with $\rho(P) = 1$, we set $l_P := \min(\ord_P A, \ord_P B)$. Computing the divided $3$-column Wronskian of $(W, U, V)$ in the logarithmic frame (multiplying by $z^3$), we obtain
+\begin{equation}\label{eq:a12-p1}
+  \alpha \beta' - \beta \alpha' + \alpha\beta(\beta - \alpha) = \alpha\beta(\beta - \alpha)\Bigl(1 - \frac{1}{\rho}\Bigr),
+  \qquad \text{whence} \qquad \ord_P(\rho - 1) = l_P - m_P.
+\end{equation}
+Indeed, when we replace $V$ by $-(A + B)$ in the numerator, the three columns have distinct orders $(0, \ord_P U, l_P)$ and exact logarithmic-frame Wronskian order $l_P$, whereas $z^3 \alpha\beta(\beta - \alpha)$ has order $m_P$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:triangle}(3)]
+We check both principal genus-zero models at $h = \chi$ (with zero common divisor $Z$) and simple $t$-indices at nonspecial marks, and then we construct simultaneous formal germs at every mark.
+
+\smallskip
+\noindent\emph{Model 1: Twelve marks, rank $3$, $d = 60$.}
+We take $g = 0, b = 12, \chi = 10, d = 60$, and one row
+\[
+  17 e_i + 3 e_j + 5 e_5 \qquad (1 \le i \neq j \le 4).
+\]
+Here column $5$ is the average of the first four columns, which are independent. Every column sums to $60$. Ordinary pair overlaps are $6$ with triple overlaps $0$, and pair and triple overlaps with column $5$ are $24$ and $6$, all with strict slack.
+
+For three ordinary labels, we have $|J| = 6$ with two marks of index $3$ in each fiber, so $n = 18$ and $q = 12$. Three marks take $\rho = 1$ with multiplicity $2$ each, three take $\rho = 17/3$, and six supply simple marked poles. The $6$ special marks in $J$ use $6(3 - 1) = 12$ of the $18$ units of ramification, leaving $6$ simple unmarked critical points of $t$, while $12$ unmarked simple zeros fill the special fibers. For two ordinary labels and label $5$, we have $|J| = 2$ in one fiber of index $3$, so $n = 6$ and $q = 24$. Both marks take $\rho = 5/3$, ten marks supply simple poles, $14$ unmarked critical points supply the remaining poles, and $24$ unmarked points supply the simple zeros.
+
+\smallskip
+\noindent\emph{Model 2: Sixty marks, rank $4$, $d = 348$.}
+We take all $60$ permutations of $(0, 0, 4, 10, 15)$ on $g = 0, \chi = 58, d = 348$. Every triple has $|J| = 18$ with six marks of index $4$ in each fiber, so
+\[
+  h = 58, \qquad n = 72, \qquad q = 102.
+\]
+The remaining $42$ marks supply simple poles. The $18$ special marks use $18(4 - 1) = 54$ of the $114$ units of ramification, leaving $60$ simple unmarked critical points of $t$ for the remaining poles, and $102$ unmarked points supply the simple zeros. The marked values $\rho \in \{1, 5/2, 15/4\}$ occur $6$ times each, with $\rho = 1$ having multiplicity $6$ per point (degree $36$ in that fiber and ramification $30 \le 202$).
+
+\smallskip
+\noindent\emph{Simultaneous formal germs.}
+At each mark with formal parameter $z$, we fix the two unit sections to be $1$ and minus the sum of the remaining four terms (both with zero linear coefficient). We write each positive-order section as
+\[
+  c_i z^{u_i}\bigl(1 + b_i z + O(z^2)\bigr).
+\]
+In rank $4$, we choose the three slopes $b_i$ freely. In rank $3$, we impose $f_1 f_2 f_3 f_4 = f_5^4$ at every mark. To satisfy this relation, we choose the two positive ordinary terms freely, divide by $z^{20}$, and solve for $f_5/z^5$ by the formal implicit function theorem (since $c_5^4 = -c_i c_j \neq 0$, we have $4 c_5^3 \neq 0$). Comparing linear terms, we obtain $4 b_5 = b_i + b_j$.
+
+For any nonspecial triple, the first variation of $t$ is nonzero if and only if the three points $(u_i, b_i)$ (with $b = 0$ at units) are not collinear. In rank $3$, if $b_i/17 \neq b_j/3$, then the ratios $b_i/17$, $b_j/3$, and $(b_i + b_j)/20$ are pairwise distinct. Since $(5, b_5) = \frac{1}{4}\bigl((17, b_i) + (3, b_j)\bigr)$, these three points are collinear only if their line passes through the origin.
+
+At a special point with $\rho(P) \neq 1$, let $U$ have order $u$, and let the least positive order $m$ belong to $A$. In both models, we have $m \ge 2$ and every other positive order is at least $m + 2$. Then the logarithmic coefficients of $\alpha$ and $\beta$ start with $u + b_U z$ and $c\, z^m(1 + (1 + 1/m)b_A z + O(z^2))$, so we have
+\[
+  \rho = \frac{u}{m}\Bigl(1 + \Bigl(1 + \frac{1}{m}\Bigr)\Bigl(\frac{b_U}{u} - \frac{b_A}{m}\Bigr) z + O(z^2)\Bigr).
+\]
+Thus every point with $\rho \neq 1$ has simple index, whereas $\rho = 1$ has exact order $l_P - m_P$ by~\eqref{eq:a12-p1}. Hence one tuple of formal germs at each mark realizes all ten triangle specifications at once.
+\end{proof}
+
+\section{Twelve marks and reduction at seventeen}\label{sec:twelve}
+
+In this section, we prove Theorem~\ref{thm:twelve}. Using $17$-adic reduction, we rule out the $12$-mark degree-$60$ model for any point layout on $\PP^1$.
+
+\subsection{The exact divided Wronskian and terminal set}\label{sec:twelve-setup}
+
+Suppose for contradiction that twelve distinct points $P_{ij}$ ($1 \le i \neq j \le 4$) on $\PP^1$ support a zero-sum relation $\sum_{m=1}^5 F_m = 0$ of degree-$60$ forms with order row $17 e_i + 3 e_j + 5 e_5$ at $P_{ij}$, where we absorb the nonzero scalars into $F_m$. Since these equations are of finite type over $\QQ$, we specialize our data to $\overline{\QQ}$, and we embed the resulting subfield into a finite extension $K / \QQ_{17}$ with $v(17) = 1$. Whenever we need to, we enlarge $K$.
+
+For any $i \in \{1, 2, 3, 4\}$, we see that the four forms $F_m$ ($m \neq i$) are linearly independent from their orders at any mark where $F_i$ is a unit. In an affine coordinate $z$, we define
+\[
+  D_i := \det\bigl(F_m^{(a)} / F_m\bigr)_{0 \le a \le 3,\; m \neq i}.
+\]
+The $6$-differential $D_i\, dz^6$ does not depend on our choice of frame. At any mark $P$, we replace a unit column by using our sum relation. From the leading Vandermonde determinant, we see that the numerator has order equal to the sum of the five orders minus $6$. When we divide by the four columns in $D_i$, we get $\ord_P(D_i\, dz^6) \ge \ord_P F_i - 6$. Since we have
+\[
+  \sum_P (\ord_P F_i - 6) = 60 - 72 = -12 = \deg(K_{\PP^1}^{\otimes 6}),
+\]
+we see that equality holds at every mark and that $D_i\, dz^6$ has no unmarked zeros or poles. At any mark where $F_i$ is a unit, we find that its leading coefficient at order $-6$ is
+\[
+  \pm 3 \cdot 5 \cdot 17 \cdot (5 - 3)(17 - 3)(17 - 5),
+\]
+and its $17$-adic valuation is $1$, no matter how we scale the five forms.
+
+We now pick a projective coordinate $z$ over $K$ such that either all $12$ marks reduce to distinct finite points (so we set $T := B$), or a subset $T$ of size $s \in \{2, 3, 4, 5, 6\}$ has distinct finite reductions while all other marks reduce to $\infty$.
+
+To build such a coordinate, we place three marks at $0, 1, \infty$. If some residue class has size $2 \le s \le 6$, we move one of its marks to $0$ by an integral M\"obius map and divide by its diameter, and we repeat inside a smaller nonsingleton class if one occurs. If the only nonsingleton class has size $7 \le s' \le 10$, we move one of its marks to $0$ and divide by its diameter so that the other $12 - s' \in [2, 5]$ marks form the $\infty$ class, and then we apply the prior step. If all $12$ reductions are already distinct, we pass to an unramified extension and send a spare residue point to $\infty$.
+
+For any $i \in \{1, \dots, 4\}$ that is a unit at some mark of $T$, we write $D_i$ as a scalar times a product of Gauss-primitive linear factors ($z - P$ for $P \in T$, and $1 - z/P$ for finite $P \notin T$) with exponents $\ord_P F_i - 6$. When we evaluate at that mark in $T$, we see that $D_i$ has Gauss valuation $1$ and that the reduction of $D_i/17$ has no zero or pole at any finite residue point outside the image of $T$.
+
+\subsection{Reduced relation and elimination of both terminal patterns}\label{sec:twelve-elim}
+
+Over the algebraically closed residue field $\overline{\FF}_{17}$, we let $P_i$ (resp.\ $Q_i$) be the monic product of $z - r$ over reductions $r$ of marks in $T$ with first index $i$ (resp.\ second index $i$), and we set $S := \prod_{i=1}^4 P_i = \prod_{i=1}^4 Q_i$, a squarefree polynomial of degree $s = |T|$. Each $P_i$ and $Q_i$ has degree at most $3$. Scaling the five forms together by their minimum Gauss valuation, we obtain a nontrivial reduced relation among the surviving (\emph{active}) terms (at least two), which up to nonzero constants are
+\begin{equation}\label{eq:a13-red}
+  P_i^{17} Q_i^3 \quad (1 \le i \le 4), \qquad S^5 \quad (i = 5).
+\end{equation}
+
+\begin{lemma}[Label $5$ is inactive]\label{lem:twelve-no5}
+Label $5$ is inactive in~\eqref{eq:a13-red}.
+\end{lemma}
+
+\begin{proof}
+Suppose first that $s \le 6$. Since $\deg Q_i^3 \le 9$ and every $P_i^{17}$ is a $17$-th power, every exponent appearing in $S^5$ lies in $\{0, \dots, 9\} \pmod{17}$. Looking at the leading degree $5s$, we immediately rule out $s \in \{2, 3, 6\}$, since $5s \in \{10, 15, 30\}$ and $30 \equiv 13 \pmod{17}$. For $s \in \{4, 5\}$, we write
+\[
+  S^5 = A + z^{17} B, \qquad \deg A \le 9, \qquad \deg B = 5s - 17 \le 8.
+\]
+When we differentiate, $z^{17}$ vanishes, so we have $S^4 \mid (A' B - A B')$. On the other hand, we have $\deg(A'B - AB') \le 5s - 9 < 4s$, so $A'B - AB' = 0$. Since $\deg A < 17$ and $\deg B < 17$, the ratio $A/B$ is constant, which is impossible since $S^5$ has no factor of multiplicity $17$.
+
+Suppose now that $s = 12$. The four cubes $Q_i^3$ span a basepoint-free linear series of dimension $r \le 4$ and degree $9$, with adapted orders $0$ and $3$ at every root of $S$. If label $5$ is active, then at any root of $S$ we may freeze each $P_i^{17}$ at its value there without altering the local expansion of $S^5$ through order $16$. Thus the series attains order $5$ at every root of $S$ as well.
+
+We therefore have $r \ge 3$. Since all degrees are at most $9 < 17$, the ordinary Wronskian is nonzero in characteristic $17$ and has degree at most $r(10 - r)$. Summing its vanishing orders over all $12$ roots of $S$, we obtain
+\[
+  12(0 + 3 + 5 - 3) = 60 > 21 \quad (r = 3), \qquad 12(0 + 1 + 3 + 5 - 6) = 36 > 24 \quad (r = 4).
+\]
+In either case, we contradict the Wronskian degree bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:twelve}]
+By Lemma~\ref{lem:twelve-no5}, only labels $1, \dots, 4$ can be active in~\eqref{eq:a13-red}. Since $1, z, \dots, z^{16}$ are linearly independent over $\overline{\FF}_{17}(z^{17})$, polynomials of degree at most $9$ have the same linear rank over $\overline{\FF}_{17}$ as over $\overline{\FF}_{17}(z^{17})$. Any three of the cubes $Q_i^3$ (after we keep at most one copy of $1$) are linearly independent. Indeed, if there were a nontrivial three-term relation among pairwise coprime cubes, it would define a separable map of degree at most $9$ whose fibers over $0, 1, \infty$ all have ramification indices divisible by $3$; the total ramification would then be at least twice the degree, contradicting Riemann--Hurwitz.
+
+Suppose some active $Q_i$ were nonconstant. Then a relation over $\overline{\FF}_{17}(z^{17})$ would require all four distinct cube columns to have rank $3$ (after grouping duplicate copies of $1$). From their unique constant relation, we would deduce that all four powers $P_i^{17}$ are proportional, which is impossible since their supports are disjoint and $s > 0$. Hence every active $Q_i$ is constant. In particular, $s = 12$ is impossible, and at most $3$ labels are active, leaving only two terminal patterns:
+\begin{itemize}
+\item \emph{Two active labels (reversed pair):} By proportionality, both active $P_i$ are constant as well, so $T = \{P_{kl}, P_{lk}\}$, where $k, l$ are the two inactive labels, with reductions $r, s_0$. We omit one active label $i$, which is a unit at both marks. Upon reduction modulo $17$, all $17$-th powers vanish from logarithmic derivatives of order at most $3$, so we are left with the divided Wronskian of
+\[
+  1, \qquad (z - r)^3, \qquad (z - s_0)^3, \qquad \bigl((z - r)(z - s_0)\bigr)^5.
+\]
+The two cubics differ by a nonzero quadratic and the fourth polynomial has degree $10 < 17$, so all four are linearly independent of degree less than $17$. Hence their reduced Wronskian is nonzero, contradicting $v(D_i) = 1$.
+
+\item \emph{Three active labels (common second label $j$):} Here all points of $T$ have second label $j$ (the inactive label) and distinct first labels, so $s \in \{2, 3\}$. We omit one active label $i$ that is a unit at some mark of $T$, and we denote the other two active labels by $a$ and $b$. Setting $h_a := F_a'/F_a$ and $h_b := F_b'/F_b$, we see that both have strictly positive Gauss valuation. We claim that
+\begin{equation}\label{eq:a13-hab}
+  v(h_a - h_b) \ge 1.
+\end{equation}
+Suppose instead that $v(h_a - h_b) = v(\lambda) < 1$. Dividing $h_a - h_b$ by $\lambda$ and reducing, we see that all $17$-th powers vanish. Since the second-index cubics have roots only outside $T$, their normalized denominators reduce to $1$. In addition, the numerator of their logarithmic-derivative difference has degree at most $4$, since the leading terms cancel in a Wronskian of two cubics. Hence $(h_a - h_b)/\lambda$ reduces to a nonzero polynomial $g$ of degree at most $4$ over $\overline{\FF}_{17}$, which has a polynomial antiderivative $H$ with $1 \le \deg H \le 5$. Each divided column has the form
+\[
+  (1,\, h,\, h' + h^2,\, h'' + 3hh' + h^3)^{\mathsf{T}}.
+\]
+We subtract column $b$ from column $a$, divide by $\lambda$, and reduce. Since $v(h_a) > 0$ and $v(h_b) > 0$, every nonlinear term vanishes on reduction. Thus column $a$ reduces to $(0, g, g', g'')^{\mathsf{T}}$, column $b$ reduces to $(1, 0, 0, 0)^{\mathsf{T}}$, and columns $j$ and $5$ reduce to those of $S^3$ and $S^5$. Up to sign, the reduced determinant is the Wronskian of $H, 1, S^3, S^5$ divided by $S^8$. Since its four degrees ($1 \le \deg H \le 5$, $0$, $3s$, $5s$) are pairwise distinct and less than $17$, this determinant is nonzero. We therefore obtain $v(D_i) = v(\lambda) < 1$, a contradiction. This proves~\eqref{eq:a13-hab}.
+
+We now perform the same column subtraction and divide by $17$. Since the outside second-index factors reduce to $1$, the denominator of $h_a - h_b$ reduces to $P_a P_b \mid S$. By~\eqref{eq:a13-hab}, the reduced difference and its derivatives are regular at every finite point off $S$. Since $s \in \{2, 3\}$, the derivative $S'$ has a root $\xi$ disjoint from the roots of the squarefree polynomial $S$. Setting $L := S'/S$, we have $L(\xi) = 0$. After subtracting $(1, 0, 0, 0)^{\mathsf{T}}$, we find that the reduced columns of $S^3$ and $S^5$ at $\xi$ are
+\[
+  (0,\, 0,\, 3 L'(\xi),\, 3 L''(\xi))^{\mathsf{T}}, \qquad (0,\, 0,\, 5 L'(\xi),\, 5 L''(\xi))^{\mathsf{T}},
+\]
+which are proportional. Hence the reduction of $D_i/17$ vanishes at $\xi \notin S$, contradicting the fact that $D_i/17$ has no finite zero off $T$.
+\end{itemize}
+Since both patterns are impossible, Theorem~\ref{thm:twelve} follows.
+\end{proof}
+
+\section{Gauss rank on the Berkovich tree and maximum principle}\label{sec:berkovich}
+
+In this section, we prove Theorem~\ref{thm:berkovich}. We establish the $p$-adic Frobenius Gauss-rank bound, monochrome terminal clusters, signed Vandermonde ratios, and the tree-slope maximum principle on the Berkovich projective line~\cite{Ber90,BR10}.
+
+\subsection{The Berkovich subtree and valuations at a separated mark}\label{sec:berk-tree}
+
+For the global exclusions, we specialize the finite algebraic data of a saturated five-term circuit $F_0, \dots, F_4 \in H^0(\PP^1, \OO(d))$ ($d = 6(b - 2)$, $b$ distinct marks) to $\overline{\QQ}$ as in Section~\ref{sec:twelve-setup}, and we embed their number field into a finite extension $K / \QQ_p$ ($p \ge 5$, $v(p) = 1$, residue field embedded in $\overline{\FF}_p$). For the local assertions, we work directly with the given $p$-adic realization.
+
+We work on the finite Berkovich subtree spanned by the $b$ marks. Normalizing three marks to $0, 1, \infty$, we center and rescale each nonsingleton residue class by its diameter repeatedly until all marks separate, and we suppress vertices of degree $2$. Each finite edge carries its positive valuation difference as length. A direction containing a single mark is a \emph{leg} (and its mark is \emph{single} at that vertex), and a \emph{terminal vertex} is a vertex with exactly one internal edge. After a projective change of coordinate, any vertex can serve as root. At a terminal vertex, we send its parent direction to $\infty$ so that its single marks have distinct finite reductions (Figure~\ref{fig:berkovich-tree}).
+
+Assume that every sorted row is $(0, 0, a, b', c)$ ($0 < a < b' < c$) with exactly one entry nonzero modulo $p$ (its \emph{color}), whose residue lies in $[3, p - 1]$, and set
+\[
+  V_P := a b' c (b' - a)(c - a)(c - b'), \qquad s_P := v_p(V_P), \qquad c < p^{s_P}.
+\]
+We choose an affine coordinate $z$ in which a separated mark $P$ is finite and all other marks reduce away from $P$, sending a spare residue point to $\infty$ after an unramified extension. This $\mathrm{PGL}_2(\OO_K)$ change preserves the rank of the individually Gauss-normalized reductions over $p$-th powers.
+
+We normalize each form $F_i$ separately to Gauss valuation $0$. Then its reduction retains order $\ord_P F_i$ at the reduction of $P$, and at any finite residue point its order is the sum of orders in that direction. Separate normalization changes the scalars in the sum relation $\sum c_i F_i = 0$, whereas the divided Wronskians $D_i := \det(F_m^{(a)}/F_m)_{0 \le a \le 3,\, m \neq i}$ are unchanged. Since every $F_m$ has Gauss valuation $0$, the ordinary $4$-column Wronskian omitting $F_i$ has the same Gauss valuation as $D_i$. As in Section~\ref{sec:twelve-setup}, we have
+\begin{equation}\label{eq:a14-div}
+  \Div(D_i\, dz^6) = \sum_{Q \in B} (\ord_Q F_i - 6)[Q].
+\end{equation}
+For either unit label $i$ at $P$, the leading coefficient of $D_i$ at $P$ is $\pm V_P$, so $D_i$ has Gauss valuation $s_P$. In fact, \emph{every} $D_m$ ($0 \le m \le 4$) has Gauss valuation at least $s_P$. Indeed, we scale the relation coefficients $c_m$ so that their minimum valuation is $0$. At the reduction of $P$, the smallest order among surviving terms occurs at least twice, so both unit coefficients $c_i$ have valuation $0$. Since the signed $4 \times 4$ minors are proportional to $c_m$ over $K(z)$ and every $F_m$ has Gauss valuation $0$, we obtain $v(D_m) \ge s_P$ for all $m$.
+
+\begin{figure}[t!]
+\centering
+\resizebox{0.94\textwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize, >=Stealth]
+  \definecolor{newdark}{RGB}{14,88,46}
+  \definecolor{priorpale}{RGB}{204,236,214}
+  \definecolor{navy}{RGB}{24,68,122}
+  \definecolor{softblue}{RGB}{224,236,248}
+  \definecolor{barred}{RGB}{184,36,36}
+  \definecolor{amber}{RGB}{184,116,12}
+
+  \node[circle, fill=navy, inner sep=2.2pt, label=above:{\textbf{Root} (back branch at $\infty$)}] (R) at (1.0, 2.6) {};
+  \node[circle, fill=navy, inner sep=2.2pt, label=above:{Internal vertex}] (I) at (4.1, 2.6) {};
+  \node[circle, fill=amber, inner sep=2.8pt] (J) at (8.0, 2.6) {};
+  \node[anchor=south, font=\fontsize{6.3}{7.1}\selectfont\bfseries] at (7.35, 2.92) {Last branching vertex $J$};
+  \node[anchor=north, font=\fontsize{5.8}{6.5}\selectfont, text=amber!85!black] at (7.15, 2.40) {(no single marks)};
+
+  \node[circle, fill=barred, inner sep=2.8pt] (T1) at (11.7, 3.95) {};
+  \node[anchor=south, font=\fontsize{6.3}{7.1}\selectfont] at (11.7, 4.35) {\textbf{Terminal $T_1$} (monochrome color $i_1$)};
+  \node[circle, fill=newdark, inner sep=2.8pt] (T2) at (11.7, 1.25) {};
+  \node[anchor=north, font=\fontsize{6.3}{7.1}\selectfont] at (12.15, 0.72) {\textbf{Terminal $T_2$} (monochrome color $i_2 \neq i_1$)};
+
+  \draw[navy, very thick] (R) -- (I);
+  \draw[navy, very thick] (I) -- (J);
+  \draw[barred, very thick] (J) -- node[above left=2pt, font=\fontsize{6.2}{7.0}\selectfont, text=barred!90!black] {$L_{T_1} < 1$} (T1);
+  \draw[newdark, very thick] (J) -- node[below left=2pt, font=\fontsize{6.2}{7.0}\selectfont, text=newdark] {$L_{T_2} < 1$} (T2);
+
+  \draw[navy, dashed, thick] (I) -- (4.1, 1.15);
+  \node[anchor=east, font=\fontsize{6.0}{6.8}\selectfont, text=navy] at (3.95, 1.65) {other branches};
+
+  \foreach \ang in {24, 12, 0, -12, -24} {
+    \draw[barred!75, thick] (T1) -- ++(\ang:1.25cm);
+  }
+  \node[anchor=west, font=\fontsize{6.1}{6.9}\selectfont, text=barred!90!black] at (13.05, 3.95) {$t_1$ marks, $p \mid t_1$};
+
+  \foreach \ang in {24, 12, 0, -12, -24} {
+    \draw[newdark!75, thick] (T2) -- ++(\ang:1.25cm);
+  }
+  \node[anchor=west, font=\fontsize{6.1}{6.9}\selectfont, text=newdark] at (13.05, 1.25) {$t_2$ marks, $p \mid t_2$};
+
+  \node[anchor=west, draw=navy!60, fill=softblue!45, rounded corners=2pt, inner sep=4pt, font=\fontsize{6.1}{6.9}\selectfont, align=left] at (0.25, 0.32) {Slope drop at $J$ (maximizing $j$): $w_j(J) = s - L_T(p d_j - 6(t-1)) < s$; \\ adjacent-vertex test forces $\overline{\dlog(F_j/F_k)}(r_T) = 0$.};
+\end{tikzpicture}%
+}
+\caption{Berkovich tree geometry for Theorems~\ref{thm:berkovich}--\ref{thm:res-two}. In Theorem~\ref{thm:berkovich}(1)--(2), every terminal cluster $T$ is monochrome with its color inactive in the reduced relation. In the slope-drop regime of Theorems~\ref{thm:deg348}--\ref{thm:res-two} (Sections~\ref{sec:precision-branch} and~\ref{sec:res-two-elim}), edge lengths satisfy $L_T < 1$, the last branching vertex $J$ carries no single marks, and once child colors are shown distinct, the adjacent-vertex test from $\min v(W_3) \ge 1$ forces $p \mid t_k$ for every child.}
+\label{fig:berkovich-tree}
+\end{figure}
+
+\newpage
+\subsection{Frobenius derivative lifting and monochrome terminals}\label{sec:frobenius-rank}
+
+\begin{lemma}[Frobenius lifting from a derivative bound]\label{lem:frob-lift}
+Let $y \in K(z)$ satisfy $v(y) \ge 0$ and $v(y') \ge s$ for an integer $s \ge 1$, where $v$ is the Gauss valuation. Then the reduction $\bar{y}$ belongs to $\overline{\FF}_p(z^{p^s})$.
+\end{lemma}
+
+\begin{proof}
+We set $q := p^s$ and expand uniquely
+\[
+  y = \sum_{i=0}^{q-1} z^i y_i(z^q), \qquad y_i \in K(z).
+\]
+Since $1, z, \dots, z^{q-1}$ are linearly independent over $\overline{\FF}_p(z^q)$, the Gauss valuation of $y$ is $\min_i v(y_i)$, so $v(y_i) \ge 0$ for every $i$. Differentiation does not lower Gauss valuation. In
+\[
+  z y' = \sum_{i=0}^{q-1} \bigl(i y_i(z^q) + q z^q y_i'(z^q)\bigr) z^i,
+\]
+every $y_i'$ term carries the factor $q$ of valuation $s$. Hence we have $v(i y_i) \ge s$ separately for each $i$. For $1 \le i < q$, we have $v(i) \le s - 1$, so $v(y_i) \ge 1$ and therefore $\bar{y}_i = 0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:berkovich}(1)--(2)]
+Suppose some $3$-column ordinary Wronskian had Gauss valuation $0$. By Cramer's rule, we can write the other two columns through derivative order $2$ as linear combinations of those three columns with Gauss-integral coefficients $y_i$. When we differentiate these three equations, the column derivatives cancel in rows $0$ and $1$, and in row $2$ we are left with the $4$-column determinant divided by the $3$-column determinant, whose valuation is at least $s_P$.
+
+Inverting the Gauss-unimodular $3 \times 3$ matrix, we obtain $v(y_i') \ge s_P$. By Lemma~\ref{lem:frob-lift}, we have $\bar{y}_i \in \overline{\FF}_p(z^{p^{s_P}})$ for each $i$, so the five reductions would have rank at most $3$ over $\overline{\FF}_p(z^{p^{s_P}})$. On the other hand, if we omit a unit at $P$, the remaining four reductions have distinct orders $0, a, b', c \in [0, p^{s_P})$. Since scalars shift orders only by multiples of $p^{s_P}$, those four reductions are linearly independent over $\overline{\FF}_p(z^{p^{s_P}})$. Hence every $3$-column Wronskian vanishes on reduction.
+
+Suppose next that two columns have nonconstant ratio modulo $p$-th powers. Then their $2 \times 2$ derivative matrix is invertible over $\overline{\FF}_p(z)$. Applying the differentiated Cramer argument in characteristic $p$ with every $3$-column Wronskian equal to zero, we see that every other column lies in their span over $\overline{\FF}_p(z^p)$. If no such pair exists, then the rank is $1$. This proves part~(1); in particular, three distinct order residues modulo $p$ in any direction would produce three linearly independent columns over $\overline{\FF}_p(z^p)$.
+
+For part~(2), we choose a coordinate in which a set $T$ of $|T| \ge 2$ marks has distinct finite reductions, while all other marks reduce to $\infty$. Up to $p$-th powers, the reduced column $G_i$ of label $i$ is the product of $(z - r)^{r_P}$ over reductions $r$ of color-$i$ marks in $T$, with $r_P \in [3, p - 1]$. Let $n_i$ be the number of color-$i$ marks in $T$, and set $h_i := \dlog G_i$.
+
+Suppose at least two colors occur in $T$. We pick $i$ maximizing $n_i$, and we pick $j, k \neq i$ with $h_j \neq h_k$. By part~(1), the ratios $x := G_i/G_k$ and $y := G_j/G_k$ satisfy
+\[
+  x = A + B y, \qquad A' = B' = 0, \qquad B \neq 0.
+\]
+At each color-$i$ point of residue $r_P \ge 3$, we have $\ord(x') \equiv r_P - 1 \pmod{p}$. Since $x' = B y'$, we see that the regular differential $dy/y$ vanishes to order at least $2$ at every color-$i$ point. Meanwhile, $dy/y$ has at most $n_j + n_k$ simple finite poles and at most one simple pole at $\infty$, so we obtain
+\[
+  2 n_i \le \deg(dy/y)_{\text{zeros}} \le (n_j + n_k + 1) - 2 = n_j + n_k - 1 \le 2 n_i - 1,
+\]
+a contradiction. Thus $T$ is monochrome. If we take all reductions finite, we see that good reduction is impossible whenever at least two colors exist. Since placing a closest pair of finite marks at $0, 1$ always gives a terminal set $T$, no realization exists if no color repeats.
+\end{proof}
+
+\begin{remark}[Quick examples]
+On the $5$-marked line, we see that the five cyclic shifts of $(0, 0, 3, 5, 10)$ ($d = 18$) satisfy~\eqref{eq:a10-basic}--\eqref{eq:a10-local}, and at $p = 5$ they have one mark per color (no color repeats) with residue $3$ and $s_P = 3$. From Theorem~\ref{thm:berkovich}(2), we get a direct proof that no such curve exists, with no cyclic assumption.
+
+For the $60$-mark array that permutes $(0, 0, 4, 10, 15)$ at $p = 5$, we have $s_P = 3$ and $15 < 125$. Hence good reduction fails, and we see that every terminal cluster $T$ has one color $i$ (so $|T| \le 12$). We also see that color $i$ is inactive in our reduced relation since the other four reductions are $5$-th powers while $i$ is not. When we take $5$-th roots, we get a nonzero relation among at most four polynomials whose residual orders at each mark of $T$ are $(0, 0, 2, 3)$.
+\end{remark}
+
+\subsection{Signed Vandermonde constraint and tree maximum principle}\label{sec:signed-max}
+
+We now prove Theorem~\ref{thm:berkovich}(3) by using two tools that hold at any prime $p \ge 5$ for saturated rational five-term circuits with $d = 6(b - 2)$.
+
+For our first tool, let $i$ be any label with $\ord_P F_i = 0$. We let $V_i(P)$ be the \emph{signed} Vandermonde product of the other four orders at $P$, in increasing column-index order (the product of later minus earlier). Since the falling-factorial rows in $D_i$ are monic, we see that $V_i(P)$ is the coefficient of $(z - P)^{-6}$ in $D_i$. When we compare~\eqref{eq:a14-div} at two marks $P, Q \in T$ with equal $v_p(V_i)$ (for example, from one sorted row) where $i$ is a unit, we obtain the exact congruence in $\overline{\FF}_p$:
+\begin{equation}\label{eq:a15-sign}
+  \frac{V_i(P)}{V_i(Q)} \equiv \prod_{R \in T \setminus \{P, Q\}} \Bigl(\frac{r_P - r_R}{r_Q - r_R}\Bigr)^{\ord_R F_i - 6}.
+\end{equation}
+Here we note that each omitted factor gives $(-1)^6 = 1$, and that all outside factors reduce to $1$.
+
+For our second tool, at every vertex $v$ of our Berkovich tree we let $w_j(v)$ be the Gauss valuation of $D_j$ in a normalized chart at $v$. Since $D_j\, dz^6$ is invariant, we see that $w_j(v)$ is unchanged under unit projective maps. At any vertex with a single mark, we have $\min_j w_j(v) = s_P$ (which is $3$ for $(0, 0, 4, 10, 15)$ at $p = 5$), and our active labels are the ones that attain this minimum. From~\eqref{eq:a14-div}, we find that the outgoing slope of $w_j$ from $v$ into an internal branch $C$ of size $s = |C|$ is
+\begin{equation}\label{eq:a15-slope}
+  N_j(C) - 6(s - 1), \qquad N_j(C) := \sum_{P \in C} \ord_P F_j.
+\end{equation}
+Since $\sum_{P \in B} \ord_P F_j = 6(b - 2)$, at a vertex $v$ with $k$ internal neighbors we find that the outgoing internal slopes of $w_j$ sum to
+\begin{equation}\label{eq:a15-laplacian}
+  6(k - 2) + \sum_{\text{single } P \text{ at } v} (6 - \ord_P F_j).
+\end{equation}
+At any unmarked vertex ($k \ge 3$), this sum is positive, so we see that $w_j$ has no maximum there.
+
+\begin{proof}[Proof of Theorem~\ref{thm:berkovich}(3)]
+We specialize to the $60$-mark array permuting $(0, 0, 4, 10, 15)$ at $p = 5$. At a monochrome terminal $T$ of color $i$ and size $t \le 12$, we draw each mark as a directed edge from its order-$10$ label (divided order $2$) to its order-$15$ label (divided order $3$) among the four ordinary labels. Thus all directed edges are distinct.
+
+First, we exclude terminal pairs ($t = 2$). In fact, for any $p \ge 5$, fixed color order, and fixed distinct divided orders $h, j \ge 2$ with $h, j, h - j \not\equiv 0 \pmod{p}$, no terminal pair can occur.
+\begin{enumerate}
+\item If the two marks have disjoint units, we obtain $z^h, z^j, (z-1)^h, (z-1)^j$, and the last two columns have linearly independent constant and linear coefficients.
+\item If they share one common unit, we obtain a constant, two single powers at $0$ and $1$, and at most one fourth column vanishing at both points; differentiating at $0$ leaves only one single power.
+\item If they share two common units, then $h$ and $j$ are swapped. For a common unit label $u$, we then have $V_u(P)/V_u(Q) = -1$, contradicting~\eqref{eq:a15-sign} where the empty product is $+1$.
+\end{enumerate}
+
+Next, we verify that all four ordinary labels are active. With only two active labels, we can have at most two reversed edges between the two inactive labels, which we already ruled out. Suppose instead that exactly three ordinary labels are active. Then every edge meets the fourth label, so each active polynomial $H_m$ has degree in $\{0, 2, 3, 5\}$. Their zero sets are pairwise disjoint, and the maximum degree $M$ occurs at least twice. From their three-term relation, we obtain a separable map of degree $M$ to $\PP^1$ (its finite multiplicities are $2$ and $3$, coprime to $5$) branched over $0, 1, \infty$ at no more than $t$ finite points, plus $\infty$ when some degree is strictly less than $M$. Since wild ramification only increases the different ($\delta_Q \ge e_Q - 1$), by Riemann--Hurwitz we have
+\[
+  M + 2 \le t + 1 \qquad (\text{and } M + 2 \le t \text{ if all three degrees equal } M).
+\]
+Now we check the possible values of $M$. If $M \in \{2, 3\}$, then we have $t \le 3$. If $M = 5$, then $t \le 6$, and when $t = 6$ all three degrees are equal. Each case violates the inequality above, so all four ordinary labels are active.
+
+We now exclude terminal triples ($t = 3$). Here the four active degrees sum to $15$, and the tied maximum $M$ lies in $\{4, 5, 6, 7\}$. We test each value of $M$:
+\begin{enumerate}
+\item If $M = 4$, then at least three letters have degree $4$ and use two tails each, exceeding the $3$ tails available.
+\item If $M = 7$, the remaining degree is $1$, which is impossible.
+\item If $M = 6$, one letter uses $3$ tails and another uses $2$ heads, so the edge between them repeats.
+\end{enumerate}
+Hence we have $M = 5$. Each top letter therefore has one incoming edge and one outgoing edge, so only three graphs are possible:
+\begin{itemize}
+\item \emph{Directed $3$-cycle plus isolated vertex:} At a mark, the nonconstant unit has orders $2$ and $3$ at the other two marks. Its logarithmic derivative $2/(z-r) + 3/(z-s)$ has a nonzero constant numerator in $\FF_5$ and never vanishes, contradicting order at least $2$ on the other nonconstant terms.
+\item \emph{$2$-cycle plus separate edge:} At the separate edge, the unit ratio is a nonconstant M\"obius function, whose derivative is everywhere nonzero.
+\item \emph{Directed path $A \to B \to C \to D$ at points $r, s, t_0$:} At $s$, the unit ratio of $A$ and $D$ is $(z - r)^2/(z - t_0)^3$. Since its derivative vanishes at $s$, we have
+\[
+  \frac{2}{s - r} = \frac{3}{s - t_0} \qquad \Longrightarrow \qquad s = \frac{r + t_0}{2} \quad \text{in } \overline{\FF}_5.
+\]
+Normalizing $(r, t_0) = (0, 1)$ (so $s = 3$), we apply~\eqref{eq:a15-sign} to label $D$ at $r$ and $s$. Since $\ord_{t_0} F_D = 15$, the right side is $2^9 \equiv 2 \pmod{5}$, whereas the left side is $\pm 1$, a contradiction.
+\end{itemize}
+Hence we have $4 \le t \le 12$ at every terminal vertex.
+
+We next examine neighbors and nonterminal single marks. At a terminal $T$ of color $i$ and size $t \ge 4$, we have $w_i(T) > 3$ and $w_j(T) = 3$ for all $j \neq i$. From the parent $J$ into $T$, the slopes satisfy
+\[
+  4t - 6(t - 1) = 6 - 2t < 0, \qquad \sum_{j \neq i} N_j(T) = 25t > 24(t - 1).
+\]
+Hence we have $w_i(J) > w_i(T) > 3$, and at least one index $j \neq i$ satisfies $N_j(T) > 6(t - 1)$, so $w_j(J) < 3$. Therefore $J$ carries no single mark.
+
+For each terminal color $i$, the global maximum of $w_i$ on the finite tree is strictly greater than $3$. It occurs at no terminal, and by~\eqref{eq:a15-laplacian} it occurs at no unmarked vertex. At a maximizing nonterminal vertex ($k \ge 2$), if every single mark had order at most $4$ in $F_i$, then~\eqref{eq:a15-laplacian} would be strictly positive. Hence there is some single mark with $\ord_P F_i \in \{10, 15\}$, and $i$ is inactive there.
+
+Suppose finally that only one nonterminal vertex $v$ carried single marks, and let $A$ be the active set at $v$. Every terminal color lies outside $A$. In a chart at $v$ where all reductions are finite, every branch off $v$ consists of monochrome terminals of colors outside $A$, so its $j$- and $k$-order sums are both $0 \pmod{5}$ for all $j, k \in A$. Meanwhile, every $j \in A$ occurs as a color $12$ times, all at single marks of $v$.
+
+If $|A| = 2$, then the two columns have distinct residues at their color marks and are not proportional. If $|A| \ge 3$, we choose $i \in A$ with largest single-mark count $n_i$ and two others $j, k \in A$ (in fact, $n_m = 12$ for all $m \in A$). By the rank-$2$ argument from the proof of Theorem~\ref{thm:berkovich}(2), we obtain
+\[
+  3 n_i = 36 \le \deg\bigl(\overline{\dlog(F_j/F_k)}\bigr)_{\text{zeros}} \le n_j + n_k - 1 = 23,
+\]
+a contradiction. Thus at least two nonterminal vertices carry single marks.
+\end{proof}
+
+\section{The degree-348 exclusion for arbitrary placements}\label{sec:deg348}
+
+In this section, we prove Theorem~\ref{thm:deg348} and rule out every placement of the $60$-mark array $(0, 0, 4, 10, 15)$ on $\PP^1$ at $p = 5$.
+
+\subsection{Terminal data and elimination of four-edge terminals}\label{sec:four-edges}
+
+Suppose a realization exists over a finite extension $K/\QQ_5$ ($v(5) = 1$). By Theorem~\ref{thm:berkovich}, good reduction is impossible, and every terminal vertex $T$ has size $4 \le t \le 12$, one inactive color $i$, and four active ordinary labels whose $5$-th root polynomials over $\overline{\FF}_5$ are
+\[
+  H_j(z) = \prod_{e \text{ leaving } j} (z - r_e)^2 \prod_{e \text{ entering } j} (z - r_e)^3.
+\]
+These four polynomials satisfy a linear relation with all four coefficients nonzero. Here $\sum_j d_j = 5t$, and the maximum degree $M$ occurs at least twice. At each edge $e$ with complementary unit letters $U, V$, the other two columns vanish to order at least $2$, so we have
+\begin{equation}\label{eq:a16-dlog}
+  \dlog(H_U / H_V)(r_e) = 0.
+\end{equation}
+For any letter $j$ absent from two edges $e$ and $f$, congruence~\eqref{eq:a15-sign} becomes
+\begin{equation}\label{eq:a16-sign}
+  \frac{V_j(e)}{V_j(f)} \equiv \prod_{g \neq e, f} \Bigl(\frac{r_e - r_g}{r_f - r_g}\Bigr)^{5\,\ord_g H_j - 6} \pmod{5},
+\end{equation}
+where the left-hand ratio is $\pm 1$.
+
+\begin{lemma}[No terminal of size $t = 4$]\label{lem:no-t4}
+Every terminal vertex has size $t \ge 5$.
+\end{lemma}
+
+\begin{proof}
+Suppose $t = 4$. First, no reversed pair of edges can occur. At both edges of a reversed pair,~\eqref{eq:a16-dlog} supplies two zeros of the same nonzero differential $\dlog(H_U/H_V)$ (every remaining edge meets $U$ or $V$ with residue $\pm 1, \pm 2, \pm 3$), whereas this differential has at most $2$ finite poles and $1$ pole at $\infty$, contradicting degree $-2$.
+
+Thus the underlying graph is simple. At most one vertex has valence $3$, and all others have valence at most $2$ and degree at most $6$, so the tied maximum $M$ lies in $\{5, 6\}$. Only three graphs arise:
+\begin{itemize}
+\item \emph{Two sources to two sinks ($M = 6$, square):} We order the four edge points cyclically as $r, s, t_0, u$. At $r$, applying~\eqref{eq:a16-dlog} to the other source over the other sink (with $-3 \equiv 2 \pmod{5}$), we obtain
+\[
+  \frac{2}{r - s} + \frac{2}{r - u} - \frac{1}{r - t_0} = 0.
+\]
+When we multiply by $r$ and sum over all four cyclic vertices, each unordered pair contributes its coefficient once. The sum is therefore $4 \cdot 2 - 2 = 6 \not\equiv 0 \pmod{5}$, a contradiction.
+
+\item \emph{Three tails ($M = 6$):} By an affine change of coordinate, we place $A \to D, C \to B, A \to B, A \to C$ at $0, 1, \beta, \gamma$, so that $H_A = z^2(z-\beta)^2(z-\gamma)^2$, $H_B = (z-1)^3(z-\beta)^3$, $H_C = (z-1)^2(z-\gamma)^3$, and $H_D = z^3$. From~\eqref{eq:a16-dlog} at $\gamma, 0, \beta$, we have in $\overline{\FF}_5$
+\[
+  \frac{1}{\gamma - \beta} + \frac{1}{\gamma - 1} - \frac{1}{\gamma} = 0, \qquad
+  -\frac{3}{\beta} - 1 + \frac{3}{\gamma} = 0, \qquad
+  \frac{3}{\beta - \gamma} + \frac{2}{\beta - 1} - \frac{3}{\beta} = 0.
+\]
+From the first equation, we obtain $\beta = \gamma^2$. Substituting into the other two equations, we obtain $\gamma^2 - 3\gamma + 3 = 0$ and $2\gamma^2 + 3\gamma + 3 = 0$. Subtracting twice the first from the second, we have $4\gamma + 2 = 0$, hence $\gamma = 2$, whereas $\gamma^2 - 3\gamma + 3 \equiv 1 \pmod{5}$.
+
+\item \emph{Directed $4$-cycle ($M = 5$):} Let $A \to B \to C \to D \to A$ be placed at $r, s, t_0, u$. At $r$, equation~\eqref{eq:a16-dlog} for $H_C/H_D$ becomes the projectively invariant identity
+\[
+  \frac{3}{r - s} - \frac{1}{r - t_0} - \frac{2}{r - u} = 0.
+\]
+In $\FF_5$, the quadruple $(1, 2, 4, 3)$ solves this equation, and the first three points determine the fourth uniquely. Hence $(r, s, t_0, u)$ is the image of $(1, 2, 4, 3)$ under a M\"obius map with denominator $L(X) = aX + b$ nonzero on $\{1, 2, 4, 3\}$. We apply~\eqref{eq:a16-sign} to $A$ at $s$ and $t_0$. The signed ratio is $+1$ by a $3$-cycle on the other ordinary labels, and the model product is
+\[
+  \Bigl(\frac{2 - 1}{4 - 1}\Bigr)^4 \Bigl(\frac{2 - 3}{4 - 3}\Bigr)^9 = -1.
+\]
+Returning to $(r, s, t_0, u)$ multiplies this product by $(L(4)/L(2))^{13}$, so $(L(4)/L(2))^{13} = -1$. Rotating by $X \mapsto 2X$, we obtain the same identity for every successive pair, so $L(X)^{26} = (a^{25} X + b^{25})(aX + b)$ is a nonzero constant on $\{1, 2, 4, 3\} \subset \FF_5$ (this holds for any $a, b \in \overline{\FF}_5$, since $X^{25} = X$ on $\FF_5$ and Frobenius is additive). A quadratic that is constant at four points is constant identically. Thus $a = 0$, contradicting $(L(4)/L(2))^{13} = -1$. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Three-column precision and the last branching vertex}\label{sec:precision-branch}
+
+\begin{lemma}[Three-column precision and adjacent-vertex vanishing]\label{lem:w3-precision}
+Over a finite extension $K/\QQ_p$ ($p \ge 5$, $v(p) = 1$), let $F_0, \dots, F_4$ be a Gauss-normalized five-term circuit at a separated mark $P$. Suppose that every $4$-column Wronskian has Gauss valuation at least $s$ and that the four orders at $P$ are distinct modulo $p^h$. Here we do not assume $c < p^s$ or residue at least $3$. Then we have
+\begin{equation}\label{eq:a16-w3}
+  \min v(W_3) \ge \frac{s - h + 1}{2}
+\end{equation}
+for every ordinary $3$-column Wronskian. In particular, suppose that $\min v(W_3) \ge 1$ in the chart of a monochrome terminal $T$ of color residue $r \ge 2$ (as we have for $(0, 0, 4, 10, 15)$ at $p = 5$ with $s = 3$ and $h = 2$), and let $J$ be the neighbor of $T$ with edge length $L_T < 1$. Then for any two ordinary labels $j$ and $k$ of $T$, we see that the reduction at $J$ of $\dlog(F_j/F_k)$ vanishes in the direction of $T$.
+\end{lemma}
+
+\begin{proof}
+Suppose the minimum valuation $t_3 := \min v(W_3)$ satisfied $t_3 < (s - h + 1)/2$. By Cramer's rule, we write the other columns through derivative order $2$ in terms of a minimizing triple, with Gauss-integral coefficients $y$. When we differentiate, we obtain only a row-$2$ error of valuation at least $s - t_3$. Inverting the $3 \times 3$ matrix lowers the valuation by at most $t_3$, so we have
+\[
+  v(y') \ge s - 2t_3 > h - 1.
+\]
+Expanding $y = \sum_{j=0}^{p^h - 1} z^j y_j(z^{p^h})$ as in Lemma~\ref{lem:frob-lift}, we see that $\bar{y} \in \overline{\FF}_p(z^{p^h})$ since $v(j) \le h - 1$. That contradicts the distinctness of the four orders at $P$ modulo $p^h$, and proves~\eqref{eq:a16-w3}.
+
+Next, in the chart of $J$, we center the direction of $T$ at $z = 0$, and we pass to the chart of $T$ via $z = \lambda y$ with $v(\lambda) = L_T < 1$. In $\dlog(F_j/F_k)$, every term coming from a mark inside $T$ has a coefficient divisible by $p$, whereas the outside terms form a Gauss-integral power series near $z = 0$.
+
+Suppose that the reduced constant term of the outside sum at $z = 0$ were nonzero. In the coordinate $y$, the ratio $a := F_j/F_k$ reduces to a $p$-th power; hence $a'/\lambda$ reduces to a nonzero constant times a $p$-th power, and $a''/\lambda$ reduces to $0$. On the other hand, for color $i$ with residue $r \ge 2$, the ratio $b := F_i/F_k$ has nonzero reduced second derivative $b''$, since $r(r - 1) \not\equiv 0 \pmod{p}$. Thus we obtain
+\[
+  v(a' b'' - a'' b') = L_T < 1.
+\]
+Multiplying back by $F_k^3$, we contradict $\min v(W_3) \ge 1$.
+\end{proof}
+
+At a terminal $T$ of color $i$ and neighbor $J$ with edge length $L_T$, equation~\eqref{eq:a15-slope} gives
+\begin{equation}\label{eq:a16-slopes}
+  w_j(J) = 3 - L_T\bigl(5 d_j - 6(t - 1)\bigr) \quad (j \neq i), \qquad
+  w_i(J) > 3 + L_T(2t - 6).
+\end{equation}
+We set $\Delta_T := 5M - 6(t - 1)$. Averaging over the four ordinary letters, we see that $\Delta_T \ge t/4 + 6 > 0$. Since $w_j(J) \ge 0$ for every $j$, we obtain
+\begin{equation}\label{eq:a16-LT}
+  0 < a := 3 - \min_j w_j(J) = L_T \Delta_T \le 3, \qquad L_T < 1.
+\end{equation}
+By Theorem~\ref{thm:berkovich}(3), there exists a nonterminal vertex $R$ carrying single marks. We root the Berkovich tree at $R$ and choose a nonterminal vertex $J$ at maximum distance from $R$. Since $J$ is adjacent to a terminal, $J$ carries no single marks, so $J \neq R$. Hence every child of $J$ is terminal, stability guarantees at least two terminal children, and the nonempty back direction toward $R$ lies at $\infty$ (Figure~\ref{fig:berkovich-tree}).
+
+\begin{lemma}[Structure of the last branching vertex $J$]\label{lem:last-branch}
+At the last branching vertex $J$, every terminal child has size $t = 5$, tied maximum $M = 8$, and degree multiset $\{8, 8, 7, 2\}$ or $\{8, 8, 6, 3\}$.
+\end{lemma}
+
+\begin{proof}
+We check the degree count for any $t = 5$ terminal first. Since $25/4 > 6$, we have $M \ge 7$. A letter with $d_j \ge 10$ is incident to at least $4$ edges, so two such letters would require at least $4 + 4 - 2 = 6$ edges. Degree $9$ requires either $3$ heads or ($3$ tails plus $1$ head). Two letters of the same type require $6$ heads or $6$ tails, and a mixed pair uses $5$ edges with none entering the $3$-tail letter (giving it degree $6$). Hence $M \in \{7, 8\}$: at $M = 7$ the top letters use $2$ tails and $1$ head, whereas at $M = 8$ they use $1$ tail and $2$ heads.
+
+We next show that the child colors at $J$ are pairwise distinct. Suppose two children $T$ and $T'$ shared color $i$, with sizes $t, t' \ge 5$ and $t + t' \le 12$. Summing $3 - w_j(J)$ over $j \neq i$ in~\eqref{eq:a16-slopes}, we obtain $(t + 24)L_T$. Dividing~\eqref{eq:a16-slopes} by $(t + 24)L_T$, adding $6$, and dividing by $5$, we find that for every ordinary letter $j$,
+\[
+  \frac{d_j + 30}{t + 24} = \frac{d'_j + 30}{t' + 24}.
+\]
+If $t \neq t'$, then the smaller size is $5$ and the larger is $6$ or $7$; however, $29$ is coprime to $30$ and $31$, so $29$ does not divide $d_j + 30 \in [30, 45]$. If $t = t'$, then we have $d_j = d'_j$ for each letter $j$. When $t = 6$, we use all $12$ directed edges with total degree $15$ per letter, which is impossible by parity. When $t = 5$, a top letter uses $4$ tails ($M = 7$) or $4$ heads ($M = 8$), exceeding the $3$ available.
+
+We now prove that $5 \mid t$ for every child, so $t \in \{5, 10\}$. We fix a minimizing label $k$ at $J$; by~\eqref{eq:a16-slopes}, $k$ is ordinary in every child. For each child $T$ of color $i$, since the child colors are distinct, the reduced differential $\dlog(F_i/F_k)$ at $J$ has its only possible finite pole at $r_T$, with residue $4t$. If $5 \nmid t$, then we have
+\[
+  \overline{\dlog(F_i/F_k)} = \frac{4t\, dz}{z - r_T},
+\]
+which is regular and nonzero at every other child. This contradicts Lemma~\ref{lem:w3-precision} at any other child where both $i$ and $k$ are ordinary. Thus we have $t \in \{5, 10\}$.
+
+Finally, we determine the sizes and degree lists. For each child $T$ of color $i$, from~\eqref{eq:a16-slopes} and~\eqref{eq:a16-LT} we have
+\[
+  \frac{w_i(J) - 3}{a} > \frac{2t - 6}{\Delta_T} \ge \frac{1}{4},
+\]
+since $M \le 8$ when $t = 5$ ($4/16 = 1/4$) and $M \le 15$ when $t = 10$ ($14/21 > 1/4$). In any other child $U$ of size $s$, the same left-hand side is
+\begin{equation}\label{eq:a16-ratio}
+  \frac{6(s - 1) - 5 d_i(U)}{\Delta_U} > \frac{1}{4}.
+\end{equation}
+If $s = 10$, we remove $2$ directed edges from four degrees equal to $15$. Since each positive drop is at least $2$, we have $M \in \{13, 15\}$. At $M = 13$, every degree is at least $50 - 39 = 11$, so the ratio in~\eqref{eq:a16-ratio} is negative. At $M = 15$, the two missing edges reverse each other between the remaining two letters; hence the degrees are $(15, 15, 10, 10)$, and the ratio in~\eqref{eq:a16-ratio} is at most $4/21 < 1/4$. Therefore we have $s = 5$.
+
+When $s = 5$ and $M = 7$, the two top letters use $4$ tails and $2$ heads; the remaining $1$ tail and $3$ heads yield degrees $(5, 6)$ (since $d_j \le M = 7$), so the left-hand side of~\eqref{eq:a16-ratio} is nonpositive. Thus we have $M = 8$ ($\Delta_U = 16$), and~\eqref{eq:a16-ratio} yields $d_i(U) < 4$. Since degree $1$ is impossible and $d_j \le M = 8$ excludes $(9, 0)$, the remaining two degrees are $(7, 2)$ or $(6, 3)$.
+\end{proof}
+
+\subsection{Elimination of the two five-edge graphs}\label{sec:five-edges}
+
+\begin{proof}[Proof of Theorem~\ref{thm:deg348}]
+By Lemma~\ref{lem:last-branch}, the last branching vertex $J$ has a terminal child $T$ with $t = 5$, top letters $A$ and $B$ (each sending $1$ edge and receiving $2$), remaining high letter $C$, and low letter $D$ incident to a single edge. If the $D$-edge meets $C$, then $C$ sends to $A$ and $B$, whereas $A$ and $B$ exchange edges (Figure~\ref{fig:five-edges}(a)).
+
+\begin{figure}[t!]
+\centering
+\resizebox{0.92\textwidth}{!}{%
+\begin{tikzpicture}[font=\scriptsize, >=Stealth]
+  \definecolor{newdark}{RGB}{14,88,46}
+  \definecolor{navy}{RGB}{24,68,122}
+  \definecolor{amber}{RGB}{184,116,12}
+  \definecolor{barred}{RGB}{184,36,36}
+
+  \begin{scope}[xshift=0cm]
+    \node[anchor=west, font=\footnotesize\bfseries] at (-0.3, 4.78) {(a) Low letter $D$ meets $C$ (deg.\ $6, 3$ or $7, 2$)};
+    \node[circle, draw=navy, fill=navy!12, thick, minimum size=18pt] (A) at (0.8, 1.0) {$A$};
+    \node[circle, draw=navy, fill=navy!12, thick, minimum size=18pt] (B) at (4.4, 1.0) {$B$};
+    \node[circle, draw=newdark, fill=newdark!12, thick, minimum size=18pt] (C) at (2.6, 2.7) {$C$};
+    \node[circle, draw=amber, fill=amber!15, thick, minimum size=18pt] (D) at (2.6, 4.0) {$D$};
+
+    \draw[navy, very thick, ->] (A) to[bend left=18] node[above, font=\fontsize{6.2}{7.0}\selectfont] {$u$} (B);
+    \draw[navy, very thick, ->] (B) to[bend left=18] node[below, font=\fontsize{6.2}{7.0}\selectfont] {$v$} (A);
+    \draw[newdark, very thick, ->] (C) -- node[above left, font=\fontsize{6.2}{7.0}\selectfont] {$1$} (A);
+    \draw[newdark, very thick, ->] (C) -- node[above right, font=\fontsize{6.2}{7.0}\selectfont] {$w$} (B);
+    \draw[amber, very thick, <->] (C) -- node[right=4pt, font=\fontsize{6.2}{7.0}\selectfont] {$0$ ($h \in \{2,3\}$)} (D);
+  \end{scope}
+
+  \begin{scope}[xshift=7.8cm]
+    \node[anchor=west, font=\footnotesize\bfseries] at (-0.3, 4.78) {(b) Low letter $D$ sends to $A$ (deg.\ $7, 2$)};
+    \node[circle, draw=navy, fill=navy!12, thick, minimum size=18pt] (A) at (0.8, 1.0) {$A$};
+    \node[circle, draw=navy, fill=navy!12, thick, minimum size=18pt] (B) at (4.4, 1.0) {$B$};
+    \node[circle, draw=newdark, fill=newdark!12, thick, minimum size=18pt] (C) at (2.6, 2.7) {$C$};
+    \node[circle, draw=amber, fill=amber!15, thick, minimum size=18pt] (D) at (0.8, 3.6) {$D$};
+
+    \draw[amber, very thick, ->] (D) -- node[left, font=\fontsize{6.2}{7.0}\selectfont] {$0$} (A);
+    \draw[newdark, very thick, ->] (C) -- node[above left, font=\fontsize{6.2}{7.0}\selectfont] {$1$} (A);
+    \draw[newdark, very thick, ->] (C) to[bend left=14] node[above right, font=\fontsize{6.2}{7.0}\selectfont] {$t_0$} (B);
+    \draw[navy, very thick, ->] (B) to[bend left=14] node[below left, font=\fontsize{6.2}{7.0}\selectfont] {$v$} (C);
+    \draw[navy, very thick, ->] (A) -- node[below, font=\fontsize{6.2}{7.0}\selectfont] {$u$} (B);
+  \end{scope}
+\end{tikzpicture}%
+}
+\caption{The two residual five-edge terminal graphs at $p = 5$ (Lemma~\ref{lem:last-branch}), with edge labels recording the normalized finite positions in $\overline{\FF}_5$; in~(a), the double-headed arrow denotes a single edge of either orientation ($C \to D$ for $h = 2$, or $D \to C$ for $h = 3$) at $0$. Direct application of~\eqref{eq:a16-dlog} eliminates both graphs.}
+\label{fig:five-edges}
+\end{figure}
+
+Otherwise, after swapping $A$ and $B$ if needed, the $D$-edge meets $A$. It cannot be $A \to D$, which would imply $d_D = 3$ and hence $d_C = 6$ with $3$ outgoing edges from $C$, contradicting valence $1$ at $D$. Hence we have $D \to A$ ($d_D = 2$), so $C$ sends to $A$ and $B$, and then $A \to B$ and $B \to C$ since $A \to C$ would leave $B$ needing a self-loop (Figure~\ref{fig:five-edges}(b)). We test~\eqref{eq:a16-dlog} in $\overline{\FF}_5$ for both graphs:
+
+\begin{itemize}
+\item \emph{$D$-edge meets $C$:} We place the $D$-edge at $0$, $C \to A$ at $1$, $C \to B$ at $w$, $A \to B$ at $u$, and $B \to A$ at $v$. With $h \in \{2, 3\}$, we have $H_A = (z-1)^3(z-u)^2(z-v)^3$, $H_B = (z-w)^3(z-u)^3(z-v)^2$, $H_C = z^h(z-1)^2(z-w)^2$, and $H_D = z^{5-h}$. At $u$ and $v$, equation~\eqref{eq:a16-dlog} for $H_C/H_D$ is
+\[
+  \frac{1}{z - 1} + \frac{1}{z - w} + \frac{h}{z} = 0
+  \quad \Longleftrightarrow \quad
+  (2 + h)z^2 - (1 + h)(1 + w)z + h w = 0.
+\]
+If $h = 3$, this reduces modulo $5$ to a linear equation with nonzero constant term, which is impossible for distinct $u$ and $v$. If $h = 2$, we obtain $u + v = 2(1 + w)$ and $uv = 3w$. At $0$, equation~\eqref{eq:a16-dlog} for $H_A/H_B$ gives $-3 + 3/w + 1/u - 1/v = 0$, hence $v - u = 1 - w$. Thus $v = (3 + w)/2$ and $u = (1 + 3w)/2$, and substituting into $uv = 3w$ yields $w^2 + w + 1 = 0$. At $1$, equation~\eqref{eq:a16-dlog} for $H_B/H_D$ ($H_D = z^3$) gives
+\[
+  \frac{3}{1 - w} + \frac{3}{1 - u} + \frac{2}{1 - v} - 3 = 0.
+\]
+Using $w^2 + w + 1 = 0$ in $\overline{\FF}_5$, we compute $3/(1 - w) = 2 + w$ and $2/(1 - v) = 4w$, whose sum is $2$. Hence $3/(1 - u) = 1$, so $u = 3$. Then $2u = 1 + 3w$ gives $w = 0$, a contradiction.
+
+\item \emph{$D$-edge meets $A$:} We place $D \to A$ at $0$, $C \to A$ at $1$, $C \to B$ at $t_0$, $A \to B$ at $u$, and $B \to C$ at $v$, so that $H_A = z^3(z-1)^3(z-u)^2$, $H_B = (z-t_0)^3(z-u)^3(z-v)^2$, $H_C = (z-1)^2(z-t_0)^2(z-v)^3$, and $H_D = z^2$. At $t_0$ and $v$, equation~\eqref{eq:a16-dlog} for $H_A/H_D$ is
+\[
+  \frac{1}{z} + \frac{3}{z - 1} + \frac{2}{z - u} = 0
+  \quad \Longleftrightarrow \quad
+  z^2 - (3 + 4u)z + u = 0,
+\]
+so we have $t_0 + v = 3 - u$ and $t_0 v = u$. At $0$, equation~\eqref{eq:a16-dlog} for $H_B/H_C$ gives $-1/t_0 - 3/u + 1/v + 2 = 0$, hence $t_0 - v = 3 - 2u$. Thus $t_0 = 3 + u$ and $v = 3u$. Substituting into $t_0 v = u$, we find $u = 4$ and $t_0 = v = 2$, contradicting distinctness.
+\end{itemize}
+Since both graphs are impossible, Theorem~\ref{thm:deg348} is proved.
+\end{proof}
+
+\section{Branching with exceptional residue at least two}\label{sec:res-two}
+
+In this section, we prove Theorem~\ref{thm:res-two}. We lower our monochrome threshold to residue $r \ge 2$, and we drop the need for a common minimizing label.
+
+\subsection{Unified local test and single-occurrence color bound}\label{sec:res-two-local}
+
+We work over a finite extension of $\QQ_p$ ($p \ge 5$, $v(p) = 1$) for a saturated five-term circuit of degree $6(N - 2)$ on $\PP^1$. In every row, we suppose that $p$ divides two positive entries and that the third entry (the color) has residue $r_P \ge 2$. At a separated mark $P$, we let $s$ be the $p$-adic valuation of the Vandermonde on $(0, a, b', c)$, and we let $h \ge 1$ be the least integer such that those four orders are distinct modulo $p^h$.
+
+Since both divisible orders and their difference are multiples of $p$, we have $s \ge h + 1$. From Lemma~\ref{lem:w3-precision}, we obtain
+\[
+  \min v(W_3) \ge \frac{s - h + 1}{2} \ge 1.
+\]
+Thus we see that the reductions still have rank at most $2$ over $p$-th powers, even when we do not assume $c < p^s$.
+
+At any single mark $P$ of color $i$ with residue $r_P \ge 2$ and any $j, k \neq i$, we work on reduction with $x := \overline{F_i/F_k}$ and $y := \overline{F_j/F_k}$. If $dy = 0$, then the reduced form $\dlog(F_j/F_k)$ vanishes identically. Otherwise $1$ and $y$ are linearly independent over $p$-th powers, so our rank bound gives $x = A + By$ for $p$-th powers $A, B$ with $B \neq 0$; we then have $\ord(dy/y) \equiv r_P - 1 \pmod{p}$, so $\dlog(F_j/F_k)$ vanishes to order at least $r_P - 1$ at $P$.
+
+On a terminal set $T$ with color counts $n_i$, suppose that $c \in \{2, 3, 4, 5\}$ colors occur. We pick $j$ and $k$ with distinct logarithmic derivatives as follows. If $c \le 4$, we take one least-frequent color that occurs and one absent color, so we have $n_j + n_k \le |T|/c \le |T|/2$. If $c = 5$, we take the two least-frequent colors, so we have $n_j + n_k \le 2|T|/5 < |T|/2$. When we compare zeros against poles, we obtain
+\[
+  |T| - n_j - n_k \le \sum_{i \neq j, k} \sum_{P \in T \text{ of color } i} (r_P - 1) \le n_j + n_k - 1,
+\]
+which is impossible. Hence we see that every terminal cluster is monochrome, that good reduction fails whenever at least two colors occur, and that the neighbor test of Lemma~\ref{lem:w3-precision} holds whenever $L_T < 1$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:res-two}(1)]
+Let $C_1$ be a set of at least $3$ colors that each occur once. Inside the Berkovich tree, we take the subtree spanned by the $|C_1|$ marks of colors in $C_1$. For each retained mark $P$, let $v_P$ be its attachment vertex in the full tree. All other retained marks lie in a single direction at $v_P$: if two retained colors $j, k$ lay in distinct directions at $v_P$, then $\dlog(F_j/F_k)$ would have only $2$ simple poles, contradicting the required zero at $P$. (In particular, good reduction is impossible.)
+
+Thus the vertices $v_P$ are pairwise distinct, so the side components hanging off the retained subtree at different $v_P$ are disjoint. By stability, each $v_P$ has at least one side direction. For a common sorted row with exceptional residue $r \ge 2$, we place all other marks of $C_1$ at $\infty$ and pick a color $i$ occurring on at least one finite side branch at $v_P$; such a color exists by stability and satisfies $i \notin C_1$.
+
+We fix a retained color $k$ distinct from the color of $P$. In any finite side direction with $a_i$ marks of color $i$, the differential $\dlog(F_i/F_k)$ has residue $r a_i$, and it vanishes at $P$. If this differential is nonzero, its zero of order at least $r - 1$ at $P$ requires at least $r$ finite poles. If it is identically zero, then since $i$ occurs on these branches, some $a_i$ is at least $p > r$. In either case, the side branches at $v_P$ carry at least $r$ marks, so we have
+\[
+  N \ge (r + 1)|C_1|.
+\]
+For $N = 12$ and $(0, 0, 4, 7, 14)$ at $p = 7$ ($d = 60$, $r = 4$), every column sums to $60 \equiv 4 \pmod{7}$. Hence each color count is $1 \pmod{7}$, so the color counts are $(8, 1, 1, 1, 1)$ and $|C_1| = 4$. From the bound above, we obtain $N \ge 5 \cdot 4 = 20$, a contradiction.
+\end{proof}
+
+\subsection{Branching without a common minimizer and exclusions for \texorpdfstring{$N \le 15$, $N = 20$}{N <= 15, N = 20}, and large orders}\label{sec:res-two-elim}
+
+\begin{lemma}[Branching without a common minimizing label]\label{lem:no-min}
+Suppose that $s$ is constant and that good reduction fails. Suppose also that every terminal $T$ has an active ordinary label $j$ with $\Delta := N_j(T) - 6(|T| - 1) > s$. Let $J$ be a farthest nonterminal vertex, with at least two terminal children (or all $k \ge 3$ terminal neighbors in the star-tree case where $J$ is the only nonterminal vertex). If those terminal children have distinct colors and constant exceptional residue within each child, then we obtain $p \mid |T|$ for every child $T$.
+\end{lemma}
+
+\begin{proof}
+Since $w_j(J) \ge 0$ and $\Delta > s$, by the slope formula we have
+\[
+  0 \le w_j(J) = s - L_T \Delta < s, \qquad L_T \le \frac{s}{\Delta} < 1.
+\]
+Hence $J$ carries no single mark, and no two terminals are adjacent.
+
+Suppose first that $J$ is the only nonterminal vertex, so the tree is a star of $k \ge 3$ terminals. We place a spare residue point at $\infty$, putting all $k$ terminals at finite points with no marks at $\infty$. Otherwise, we root the tree at another nonterminal vertex and send the back branch at a farthest nonterminal $J$ to $\infty$; then $J$ has at least two finite terminal children.
+
+If $J$ has fewer than $5$ finite children, we pick a color $k$ absent from the children. For each child $T$ of color $i$, the reduced differential $\dlog(F_i/F_k)$ has at most one finite pole (at $T$, with residue $+r_i |T|$). By Lemma~\ref{lem:w3-precision}, it vanishes at another child, so we have $p \mid |T|$. If all $5$ colors occur as children, then for any two child colors we get a differential with at most $2$ finite poles that vanishes at the other $3$ children; hence both residues are $0 \pmod{p}$.
+\end{proof}
+
+\begin{table}[t!]
+\centering
+\caption{Complete classification of uniform distinct-permutation profiles with $N \le 15$ and exceptional residue $r \ge 2$ at a prime $p \ge 5$ (sum of positive entries $30 - 60/N > 3p$, so $N \mid 60$ and $p \in \{5, 7\}$).}
+\label{tab:uniform-15}
+\small
+\begin{tabular}{@{}rrrll@{}}
+\toprule
+$N$ & $p$ & Exceptional order & Divisible orders & Color counts \\
+\midrule
+$5$ & $5$ & $3$ & $5, 10$ & $1, 1, 1, 1, 1$ \\
+$10$ & $5$ & $9$ or $4$ & $5, 10$ or $5, 15$ & $2, 2, 2, 2, 2$ \\
+$10$ & $7$ & $3$ & $7, 14$ & $2, 2, 2, 2, 2$ \\
+$12$ & $7$ & $4$ & $7, 14$ & $8, 1, 1, 1, 1$ \\
+$15$ & $7$ & $5$ & $7, 14$ & $3, 3, 3, 3, 3$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:res-two}(2)--(4)]
+We treat the uniform $N \le 15$ profiles, the $20$-mark array, and the large-order arrays with divisible orders at least $2p$ in turn.
+
+We begin with uniform distinct permutations with $N \le 15$. Summing the five columns, we see that the three positive entries sum to $30 - 60/N$, so $N \mid 60$. Since this sum is strictly greater than $3p$, we have $p \in \{5, 7\}$, and Table~\ref{tab:uniform-15} lists all cases. Good reduction is excluded in every row, $N = 5$ is excluded by Theorem~\ref{thm:berkovich}(2), and $N = 12$ is excluded by part~(1).
+
+For a terminal pair with divided orders $h = 1$ and $j \in \{2, 3\}$ ($p \ge 5$), two common units violate~\eqref{eq:a15-sign}. One common unit gives either a label transposition (which flips $V_u(P)/V_u(Q)$ to $-1$, violating~\eqref{eq:a15-sign}) or independent degrees $\{0, 1, j, j+1\}$. Disjoint units at $j = 3$ produce linearly independent leading coefficients on $z^3$ and $(z-1)^3$ together with linear forms. Hence only $j = 2$ with disjoint units can occur.
+
+At $N = 10$, every color occurs twice. The $j = 3$ row $(0, 0, 4, 5, 15)$ admits no terminal pair and is excluded immediately. For $j = 2$, every terminal is a disjoint-unit pair, both active head labels satisfy
+\[
+  \Delta = 2p - 6 > 3 = s,
+\]
+and the children at $J$ have distinct colors. By Lemma~\ref{lem:no-min}, we obtain $p \mid 2$, a contradiction.
+
+At $N = 15$ ($p = 7$, divided orders $1, 2$), each color occurs $3$ times. To reduce to the same pair contradiction, we rule out a $7$-adic terminal triple ($t = 3$). We direct each edge from divided order $1$ to divided order $2$. By~\eqref{eq:a15-sign}, a label used once as a tail lies at the midpoint of the other two points, since the exponent is $7 - 6 = 1$ and the ratio cannot be $+1$. A label used once as a head satisfies
+\[
+  \Bigl(\frac{r_P - r_R}{r_Q - r_R}\Bigr)^8 = \pm 1 \quad \text{in } \overline{\FF}_7.
+\]
+A single-tail midpoint is incompatible with a single head at another point, since a ratio of $2$ or $1/2$ satisfies $2^8 \equiv 4 \not\equiv \pm 1 \pmod{7}$. Nor can both occur at the same point when the other two edges reverse each other, since the sign is $-1$ whereas $(-1)^8 = 1$.
+
+We now check the active label counts for $t = 3$. Two active letters permit at most $2$ edges. Three active letters have degrees in $\{0, 1, 2, 3\}$: degree $3$ does not repeat, three $2$'s correspond to linearly independent translated squares, and $(2, 2, 1)$ or $(1, 1, 1)$ fail the midpoint test. Four active letters have degree sum $9$ and tied maximum $3$ (maximum $4$ cannot repeat on $3$ edges, and a $3$-tail letter leaves no other letter of degree $3$), so each top letter has $1$ tail and $1$ head.
+
+We are left with a directed path, a reversed pair plus a separate edge (both ruled out by midpoints), or a directed triangle plus an isolated vertex. For the triangle, we normalize the three positions to $0, 1, w$. By~\eqref{eq:a15-sign} applied to the isolated label, we have $w^6 = (1 - w)^6 = 1$, so $w \in \FF_7 \setminus \{0, 1\}$. If there is a linear relation among $z(z - w)^2$, $z^2(z - 1)$, $(z - 1)^2(z - w)$, and $1$, then we obtain
+\[
+  w^3 - 3w^2 + 1 = 0 \quad \text{in } \FF_7.
+\]
+Testing $w = 2, 3, 4, 5, 6$, we find values $4, 1, 3, 2, 4$, none of which is zero. Thus no terminal triple exists, so $N = 15$ reduces to pairs and contradicts Lemma~\ref{lem:no-min}.
+
+Next, we treat the twenty-mark array $(0, 0, 2, 5, 20)$ ($d = 108$, $p = 5$, $s = 3$). Each color count is $4 \pmod{5}$, hence equal to $4$. Good reduction is impossible, every terminal is monochrome with inactive color, and after we extract $5$-th roots, each edge runs from order $1$ to order $4$. No terminal pair can occur:
+\begin{enumerate}
+\item If two units are common, or if one unit is common with equal changing orders, we contradict~\eqref{eq:a15-sign}.
+\item If one unit is common with distinct orders, we obtain distinct degrees $0, 1, 4, 5$.
+\item If the units are disjoint, we obtain $z^4, (z-1)^4, z, z-1$, which are linearly independent since $4$ is a unit in $\FF_5$.
+\end{enumerate}
+
+Hence we have $t \in \{3, 4\}$, with at least $3$ active ordinary labels. If $4$ labels are active, the sum of divided degrees is $5t$, so the maximum is at least $4$ for $t = 3$ and at least $5$ for $t = 4$. If $3$ labels are active, then every edge meets the inactive label. When $t = 4$, some active label has both orientations and degree $5$. When $t = 3$, either an active head has degree at least $4$, or all three edges end at the inactive label; in the latter case, the exponent $5 - 6 = -1$ in~\eqref{eq:a15-sign} makes each tail the midpoint of the other two, which is impossible for three distinct points in $\overline{\FF}_5$. In every remaining case, we find an active label with
+\[
+  \Delta \ge 20 - 12 = 8 > 3 \quad (t = 3) \qquad \text{or} \qquad \Delta \ge 25 - 18 = 7 > 3 \quad (t = 4).
+\]
+Since each color occurs only $4$ times, the children at $J$ have distinct colors, so Lemma~\ref{lem:no-min} implies $5 \mid t$, contradicting $t \le 4$. Note that the numerical model~\eqref{eq:a10-basic} does admit this $20$-mark rank-$4$ array: if we take the $5$ cyclic rotations of any $4$ distinct orderings of $(2, 5, 20)$ on consecutive triples, we obtain pair overlaps at most $28 < 54$ and triple overlaps at most $8 < 18$.
+
+Finally, suppose both distinct divisible orders are at least $2p$, so their sum is at least $5p$. Since $30 - 60/N < 30$, we have $p = 5$, divisible orders $(10, 15)$, and mixed rows $(0, 0, a_i, 10, 15)$ where $a_i \in \{2, 3, 4\}$ depends only on color $i$ (with no repeated directed edge within a color). From the total row sum, we have $20 \le N \le 60$. Since each color occurs at most $12$ times, good reduction is impossible.
+
+Every terminal is monochrome with fixed sorted row, $s = 3$, and the same $5$-th root polynomials $H_j$. By Theorem~\ref{thm:berkovich}(3) and Lemma~\ref{lem:no-t4}, all $4$ ordinary labels are active and we have $5 \le t \le 12$. From~\eqref{eq:a15-laplacian}, we still obtain a nonterminal vertex carrying single marks, which we choose as our root $R$. In~\eqref{eq:a16-slopes}, only the color bound changes:
+\[
+  w_i(J) > 3 + \bigl((6 - a_i)t - 6\bigr)L_T \ge 3 + (2t - 6)L_T.
+\]
+Here $a_i(a_i - 1) \not\equiv 0 \pmod{5}$ still gives the second-derivative test, and the one-pole residue becomes $a_i t$, which still detects $5 \nmid t$. Every inequality of Lemma~\ref{lem:last-branch} only strengthens. Hence we reduce to the same two $5$-edge graphs already ruled out in Section~\ref{sec:five-edges}.
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+
+From Theorems~\ref{thm:num-opt}--\ref{thm:res-two}, we see that finding $B_4 \in [5, 6]$ needs global tools beyond local Wronskian, triangle, and formal-germ tests. Our $p$-adic method stops at three clear walls. At residue $1$, we see that our logarithmic derivative bound no longer forces a zero at a mark of a third color. On repeated rows, we see that the ratio in~\eqref{eq:a15-sign} is $+1$ and that surviving unit columns are able to coincide. Finally, arrays with a positive order equal to $p$ lie below our $2p$ bound in Theorem~\ref{thm:res-two}(2)--(3).
+
+\smallskip
+\noindent\textbf{Open Question 8.1 (Exact value of $B_4$).}\\*
+Does $B_4 = 5$ hold for five-term spanning curves over $\overline{\QQ}$, or is there a curve with $d/\chi > 5$ in higher genus or with non-divisible rows?
+
+\smallskip
+\noindent\textbf{Open Question 8.2 (Repeated rows and order-$p$ arrays).}\\*
+Are there characteristic-zero curves for repeated-row $p$-divisible arrays on $\PP^1$, or for distinct-row arrays with a positive order equal to $p$ and $N > 15$ beyond $(0,0,2,5,20)$, or do higher-order $p$-adic invariants rule them out?
+
+\appendix
+
+\section{Passing to spanning images}\label{app:spanning}
+
+In this appendix, we prove Theorem~\ref{thm:spanning}. We show that our geometric supremum $B_n$ of $d/\chi$ (over normalizations of geometrically integral spanning curves in the $(n+1)$-term sum hyperplane over $\overline{\QQ}$ that meet the coordinate torus) is monotone in $n$ and does not depend on the linear span.
+
+\begin{proof}[Proof of Theorem~\ref{thm:spanning}]
+In both parts, we use prime Kummer covers unramified outside the marked set.
+
+\smallskip
+\noindent\emph{Part 1: Monotonicity $B_{n+1} \ge B_n$.}
+Let $C$ be the normalization of a spanning curve in the $(n+1)$-term sum hyperplane of degree $d > 0$, with reduced boundary $B$ and $\chi = 2g - 2 + |B|$. We choose a nonconstant ratio $f$ of two coordinate sections, so that $\Div(f)$ is supported in $B$. For a large prime $N$ not dividing a fixed nonzero valuation of $f$, we adjoin $u$ satisfying $u^N = f$ to obtain a smooth projective cover $C' \to C$ of degree $N$. Since $u^N = f$ is \'etale off $B$, by logarithmic Riemann--Hurwitz we have $\chi(C', B_0') = N\chi$, where $B_0'$ is the reduced preimage of $B$.
+
+On $C'$, we replace one coordinate section $y_0$ by the two sections $u y_0$ and $(1 - u) y_0$. Since their sum is $y_0$ and their ratio recovers $u$ generically, the new map into the $(n+2)$-term hyperplane is birational. Moreover, if a constant linear relation holds among the new sections, then because $u \notin k(C)$, the coefficients on $u y_0$ and $(1 - u) y_0$ are equal, so the relation descends to $C$. Thus the sum relation is still unique, and the new curve spans. When we project back, we remove at most base points, so the new degree is at least $Nd$. Outside $B_0'$, new marks occur only where $u = 1$, which adds at most $\deg_{C'}(u) = \deg_C(f)$ points. Hence we have
+\[
+  B_{n+1} \ge \frac{Nd}{N\chi + \deg_C(f)}.
+\]
+Letting $N \to \infty$ and taking the supremum over all spanning curves, we obtain $B_{n+1} \ge B_n$.
+
+\smallskip
+\noindent\emph{Part 2: Span-independence $d/\chi \le B_n$.}
+Let $C$ be the normalization of a nondegenerate curve in the $(n+1)$-term sum hyperplane over an algebraically closed field $k$ of characteristic zero, with coordinates $y_0, \dots, y_n$ and degree $d > 0$. We spread out over a smooth affine $\overline{\QQ}$-variety and specialize at a $\overline{\QQ}$-point on the dense open locus where $g$, $d$, disjointness of the boundary marks, exact vanishing orders, and linear relations among $y_0, \dots, y_n$ are all preserved. Thus we may assume $k = \overline{\QQ}$.
+
+Let $U \subseteq \overline{\QQ}^{n+1}$ be the space of constant linear relations among $y_0, \dots, y_n$, with basis $\mathbf{1}, a_1, \dots, a_s$. If $s = 0$, the curve already spans and we are done. Otherwise, we pick a nonconstant coordinate ratio $f$ and take a large prime $N > s$ not dividing a fixed nonzero valuation of $f$. Adjoining $u$ with $u^N = f$, we form a smooth projective cover $C' \to C$ of degree $N$, since $T^N - f$ is irreducible over $\overline{\QQ}(C)$. On $C'$, we define
+\[
+  \widetilde{y}_i := y_i \Bigl(1 + \sum_{j=1}^s a_{j, i} u^j\Bigr) \qquad (0 \le i \le n).
+\]
+Since $1, u, \dots, u^s$ are linearly independent over $\overline{\QQ}(C)$, each multiplier has constant term $1$ and is nonzero, so the perturbed curve still meets the coordinate torus. Since every $a_j$ lies in $U$, we also have $\sum_{i=0}^n \widetilde{y}_i = 0$.
+
+Now suppose a constant vector $c = (c_0, \dots, c_n)$ satisfies $\sum_i c_i \widetilde{y}_i = 0$. By linear independence of $1, u, \dots, u^s$ over $\overline{\QQ}(C)$, the vector $c$ annihilates the coefficient of each $u^j$ separately, so $\mathrm{diag}(c)$ maps $U$ into itself. If the entries of $c$ were not all equal, we could apply Lagrange interpolation in $\mathrm{diag}(c)$ to $\mathbf{1} \in U$ and obtain a nonzero proper indicator vector in $U$, against nondegeneracy. Hence $c$ is a scalar multiple of $\mathbf{1}$, so the perturbed curve spans the $(n+1)$-term hyperplane over $\overline{\QQ}$.
+
+We clear the common pole divisor $s \cdot \Div_\infty(u)$, where $\deg_{C'}(u) = \deg_C(f)$ is independent of $N$. Each multiplier $1 + \sum_{j=1}^s a_{j,i} u^j$ has zero divisor of degree at most $s \deg_C(f)$. Since $(y_0, \dots, y_n)$ is basepoint-free, the new base divisor has degree at most $(n + 1) s \deg_C(f) = O(1)$, so on $C'$ the degree is at least $Nd - O(1)$. Similarly, new marks come only from zeros and poles of the multipliers, so the log-canonical degree on $C'$ is at most $N\chi + O(1)$. Passing to the normalization of the image divides the degree by the map degree, and by logarithmic Riemann--Hurwitz the log-canonical degree drops by at least that factor. Therefore we have
+\[
+  \frac{Nd - O(1)}{N\chi + O(1)} \le B_n.
+\]
+Letting $N \to \infty$, we obtain $d/\chi \le B_n$.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{Ber90}
+
+\bibitem[BR10]{BR10}
+M.~Baker and R.~Rumely, \emph{Potential Theory and Dynamics on the Berkovich Projective Line}, Mathematical Surveys and Monographs \textbf{159}, Amer.\ Math.\ Soc., Providence, RI, 2010, \href{https://doi.org/10.1090/surv/159}{doi:10.1090/surv/159}
+
+\bibitem[Ber90]{Ber90}
+V.~G.~Berkovich, \emph{Spectral Theory and Analytic Geometry over Non-Archimedean Fields}, Mathematical Surveys and Monographs \textbf{33}, Amer.\ Math.\ Soc., Providence, RI, 1990, \href{https://doi.org/10.1090/surv/033}{doi:10.1090/surv/033}
+
+\bibitem[BB94]{BB94}
+J.~Browkin and J.~Brzezi\'nski, \emph{Some remarks on the $abc$-conjecture}, Math.\ Comp.\ \textbf{62} (1994), no.~206, 931--939, \href{https://doi.org/10.1090/S0025-5718-1994-1218341-2}{doi:10.1090/S0025-5718-1994-1218341-2}
+
+\bibitem[BM86]{BM86}
+W.~D.~Brownawell and D.~W.~Masser, \emph{Vanishing sums in function fields}, Math.\ Proc.\ Cambridge Philos.\ Soc.\ \textbf{100} (1986), no.~3, 427--434, \href{https://doi.org/10.1017/S0305004100066184}{doi:10.1017/S0305004100066184}
+
+\bibitem[Gra26]{Gra26}
+A.~Granville, \emph{A sum formula for finite subspaces in function fields and extensions of the $abc$-conjecture}, preprint (November 2026), \href{https://arxiv.org/abs/2611.39170}{arXiv:2611.39170v1}
+
+\bibitem[Mas84]{Mas84}
+R.~C.~Mason, \emph{Diophantine Equations over Function Fields}, London Mathematical Society Lecture Note Series \textbf{96}, Cambridge University Press, Cambridge, 1984, \href{https://doi.org/10.1017/CBO9780511752490}{doi:10.1017/CBO9780511752490}
+
+\bibitem[Sto81]{Sto81}
+W.~W.~Stothers, \emph{Polynomial identities and Hauptmoduln}, Quart.\ J.\ Math.\ Oxford Ser.~(2) \textbf{32} (1981), no.~3, 349--370, \href{https://doi.org/10.1093/qmath/32.3.349}{doi:10.1093/qmath/32.3.349}
+
+\bibitem[Vol85]{Vol85}
+J.~F.~Voloch, \emph{Diagonal equations over function fields}, Bol.\ Soc.\ Brasil.\ Mat.\ \textbf{16} (1985), no.~2, 29--39, \href{https://doi.org/10.1007/BF02584799}{doi:10.1007/BF02584799}
+
+\bibitem[Zan93]{Zan93}
+U.~Zannier, \emph{Some remarks on the $S$-unit equation in function fields}, Acta Arith.\ \textbf{64} (1993), no.~1, 87--98, \href{https://doi.org/10.4064/aa-64-1-87-98}{doi:10.4064/aa-64-1-87-98}
+
+\end{thebibliography}
+
+\end{document}

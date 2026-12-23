@@ -1,49 +1,37 @@
 # Berkovich Trees Rule Out the Extremal Wronskian Models That Survive Every Local Test
 
-**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v1.31` (December 16, 2026)  
-**Preprint (Hexagon):** [hexagon:2612.02920](https://hexagonmath.org/2612.02920)  
-**Archive (Zenodo, all versions):** [doi:10.5281/zenodo.25295355](https://doi.org/10.5281/zenodo.25295355)
-
-This repository contains the frozen manuscript (`v1.31`), public LaTeX source, and Lean 4 formalization companion (`lean/` and `comparator/`) for *Berkovich Trees Rule Out the Extremal Wronskian Models That Survive Every Local Test*.
+**Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** v2  
+**Permanent record:** https://mathpreprints.org/HKNWD.QSTNZ  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25568238  
+**Zenodo (all versions):** https://doi.org/10.5281/zenodo.25295355  
+**Hexagon:** https://hexagonmath.org/2612.02920  
 
 ## Summary
 
-For spanning curves of degree `d > 0` on the five-term sum hyperplane over an algebraically closed field of characteristic zero, we classify the full `d/χ = 6` numerical face at ranks three and four, show that every constant-subspace bound holds automatically on strict profiles with `d/χ >= 5`, and combine triangle logarithmic differentials with Berkovich-tree obstructions and finite-characteristic eliminations to rule out extremal Wronskian models surviving every local test.
+For spanning curves of degree `d > 0` on the five-term sum hyperplane over `Q-bar` with reduced boundary `B` and `χ := 2g − 2 + |B|`, we classify the full `d/χ = 6` numerical face at ranks three and four, show that every constant-subspace bound holds automatically on strict profiles with `d/χ >= 5`, and combine triangle logarithmic differentials with `p`-adic Berkovich trees (`p = 17, 5, 7`) to rule out extremal Wronskian models that pass every local test and to prove monotonicity and span-independence of `B_n`.
 
 ## Repository Contents
 
-| Path | Description |
-| --- | --- |
-| `paper/goel_berkovich_obstructions_v1.31.pdf` | Frozen `v1.31` manuscript PDF (29 pages) |
-| `paper/goel_berkovich_obstructions_v1.31.tex` | Public LaTeX source for `v1.31` |
-| `lean/` | Pure-Mathlib Lean 4 (`v4.35.0`) formalization companion |
-| `comparator/` | Frozen statement definitions and `lake comparator` configuration (`nanoda 0.4.32`) |
-| `SHA256SUMS` | SHA-256 checksums for the manuscript, source, repository metadata, and frozen Lean statement digest |
+- `paper/berkovich_trees_wronskian_models_v2.pdf` — Frozen `v2` manuscript PDF (29 pages).
+- `paper/berkovich_trees_wronskian_models_v2.tex` — Public LaTeX source for `v2`.
+- `lean/`, `comparator/` — Pure-Mathlib Lean 4 companion and `lake comparator` challenge harness (pinned at tag [`v1.31`](https://github.com/david44hello/paper_berkovich-trees-wronskian-models/tree/v1.31/lean), Apache License 2.0).
+- Earlier release: tag [`v1.31`](https://github.com/david44hello/paper_berkovich-trees-wronskian-models/tree/v1.31).
 
-## Lean 4 Verification Scope
+## Lean 4 Verification
 
-- **Verified declarations (`52` unconditional `PROVED` / `0` `PROVED GIVEN`, `0` custom axioms):** Theorem 1 in full (`14` declarations) and `38` selected steps of Theorems 2–6 in Lean 4 (`v4.35.0`, checked with `lake comparator` using `nanoda 0.4.32`), including exclusion of the four-mark and cyclic five-mark arrays in Theorem 2(2) at normalized mark placements and characteristic-17 and characteristic-5 eliminations behind Theorems 3, 4, and 5 (including classification and independence for the last five-edge graphs).
-- **Scope boundary:** The algebraic-curve and Berkovich-tree arguments remain outside the formalization.
-
-See [`lean/README.md`](lean/README.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), and [`lean/AUDIT.md`](lean/AUDIT.md) for the complete statement map and verification details.
+Lean 4 source: https://github.com/david44hello/paper_berkovich-trees-wronskian-models/tree/v1.31/lean (checked with `lake comparator` using `nanoda` 0.4.32). 47 of 52 checked statements are proved unconditionally (all fourteen order-array parts of Theorem 1, seven Theorem 2 and Lemma 3.1 steps including the bipyramid model of equation 2.9 and characteristic-0 exclusion of the four-mark and cyclic five-mark arrays at normalized placements, six characteristic-17 steps of Theorem 3 and Lemma 4.1, thirteen characteristic-5, directed-graph, divisibility, linear-independence, and cross-product steps of Theorem 4 part 3, Lemma 6.1, Lemma 6.3, and Theorem 5, and seven arithmetic and mod-7 steps of Theorem 6 including the six order cases of Table 2), and 5 (the final numerical bound of Lemma 3.1, the constant-ratio bound of Theorem 2 part 1, the three-active-label contradiction of Theorem 4 part 3, the four-edge graph classification of Lemma 6.1, and the five-edge graph classification of Theorem 5) are proved from unformalized paper-derived bounds and graph conditions of this paper (the lower bound nine on the multiplicity ratio, the upper bounds of Lemma 3.1 and Theorem 2 part 1, the Riemann–Hurwitz edge-degree inequalities, the no-reversed-pair property, and the Lemma 6.3 degree profiles), passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorems 2–7 as statements about curves, logarithmic differentials, Berkovich trees, p-adic reduction, and Kummer covers, the optimal-face description of Section 2.2, Table 2 color counts, and Lemmas 5.1, 6.2, and 7.1 are not formalized as stated.
 
 ## How to Verify
 
+From the repository root:
+
 ```bash
-cd lean
-bash scripts/check.sh
+sha256sum -c lean/FROZEN_STATEMENTS_SHA256SUMS
+(cd lean && bash scripts/check.sh)
 ```
 
-## Companion Papers in This Five-Paper Series
-
-| Paper | Title | Repository | Hexagon | Zenodo (all versions) |
-| --- | --- | --- | --- | --- |
-| Paper 1 | *Conjugate Configurations Flip the Discriminant Penalty Negative and Unlock Exception-Free Extended abc* | [`david44hello/paper_conjugate-configurations-extended-abc`](https://github.com/david44hello/paper_conjugate-configurations-extended-abc) | [2612.02916](https://hexagonmath.org/2612.02916) | [doi:10.5281/zenodo.25295346](https://doi.org/10.5281/zenodo.25295346) |
-| Paper 2 | *Spanning Curves Break the Wronskian Barrier That Traps Universal Logarithmic Jets* | [`david44hello/paper_spanning-curves-wronskian-barrier`](https://github.com/david44hello/paper_spanning-curves-wronskian-barrier) | [2612.02917](https://hexagonmath.org/2612.02917) | [doi:10.5281/zenodo.25295348](https://doi.org/10.5281/zenodo.25295348) |
-| Paper 3 | *Berkovich Trees Rule Out the Extremal Wronskian Models That Survive Every Local Test* | [`david44hello/paper_berkovich-trees-wronskian-models`](https://github.com/david44hello/paper_berkovich-trees-wronskian-models) | [2612.02920](https://hexagonmath.org/2612.02920) | [doi:10.5281/zenodo.25295355](https://doi.org/10.5281/zenodo.25295355) |
-| Paper 4 | *Relative Height Laws Halve Szpiro's Generic Discriminant Slope and Unlock Asymptotic Fermat* | [`david44hello/paper_relative-szpiro-slope-asymptotic-fermat`](https://github.com/david44hello/paper_relative-szpiro-slope-asymptotic-fermat) | [2612.02922](https://hexagonmath.org/2612.02922) | [doi:10.5281/zenodo.25295362](https://doi.org/10.5281/zenodo.25295362) |
-| Paper 5 | *Six-Exponential Effective abc Scale Slashed by Ten Orders of Magnitude* | [`david44hello/paper_six-exponential-effective-abc`](https://github.com/david44hello/paper_six-exponential-effective-abc) | [2612.02923](https://hexagonmath.org/2612.02923) | [doi:10.5281/zenodo.25295367](https://doi.org/10.5281/zenodo.25295367) |
+For the sandboxed comparator check, see [`comparator/README.md`](comparator/README.md).
 
 ## License
 

@@ -42,18 +42,28 @@
 
 \title[Berkovich Trees Rule Out Extremal Wronskian Models]{Berkovich Trees Rule Out the Extremal Wronskian Models That Survive Every Local Test}
 \author{Dave Goel}
-\dedicatory{\normalfont\footnotesize First version: December 15, 2026. This version: December 16, 2026.}
+\dedicatory{\normalfont\footnotesize \href{https://doi.org/10.5281/zenodo.25295356}{December 15, 2026}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/HKNWD.QSTNZ}{mathpreprints.org/HKNWD.QSTNZ}}
 \subjclass[2020]{Primary 14H45, 14G22; Secondary 11D41, 14H50, 14T15}
 \keywords{spanning curves, logarithmic Wronskian, Berkovich projective line, $p$-adic reduction, Frobenius rank, function-field abc, extremal order arrays}
 
+\usepackage{xurl}
+\dimen\footins=9.2in
 \begin{document}
 
 \begin{abstract}
-For spanning curves of degree $d > 0$ on the five-term sum hyperplane over $\overline{\QQ}$ with reduced boundary $B$ and $\chi := 2g - 2 + |B|$, the logarithmic Wronskian gives $d/\chi \le 6$ against Browkin and Brzezi\'nski's lower bound $5$. We classify the full $d/\chi = 6$ numerical face at ranks three and four, and show that every constant-subspace bound holds automatically on strict profiles with $d/\chi \ge 5$. Using triangle logarithmic differentials, we exclude the six-mark bipyramid and the four-mark and cyclic five-mark models. Two genus-zero models ($12$ marks, $d = 60$; $60$ marks, $d = 348$) pass every Wronskian, triangle, and simultaneous formal-germ test. Via $p$-adic Berkovich trees at $p = 17, 5, 7$, we rule out both on $\PP^1$ for arbitrary placements, exclude all uniform distinct-permutation $p$-divisible ($p \ge 5$, residue $\ge 2$) profiles with $b \le 15$, all $20$-mark distinct-permutation $(0,0,2,5,20)$ arrays, and mixed distinct-row $(0,0,a_i,10,15)$ profiles, and prove monotonicity and span-independence of $B_n$. The numerical optimum at ranks three and four, and key algebraic and finite-field steps of the other proofs, are verified in Lean 4.\footnotemark[1]
+For spanning curves of degree $d > 0$ on the five-term sum hyperplane over $\overline{\QQ}$ with reduced boundary $B$ and $\chi := 2g - 2 + |B|$, the logarithmic Wronskian gives $d/\chi \le 6$ against Browkin and Brzezi\'nski's lower bound $5$. We classify the full $d/\chi = 6$ numerical face at ranks three and four, and show that every constant-subspace bound holds automatically on strict profiles with $d/\chi \ge 5$. Using triangle logarithmic differentials, we exclude the six-mark bipyramid and the four-mark and cyclic five-mark models. Two genus-zero models ($12$ marks, $d = 60$; $60$ marks, $d = 348$) pass every Wronskian, triangle, and simultaneous formal-germ test. Via $p$-adic Berkovich trees at $p = 17, 5, 7$, we rule out both on $\PP^1$ for arbitrary placements, exclude all uniform distinct-permutation $p$-divisible ($p \ge 5$, residue $\ge 2$) profiles with $b \le 15$, all $20$-mark distinct-permutation $(0,0,2,5,20)$ arrays, and mixed distinct-row $(0,0,a_i,10,15)$ profiles, and prove monotonicity and span-independence of $B_n$.\footnotemark[2]
 \end{abstract}
 
 \maketitle
-\footnotetext[1]{We verify in Lean 4 Theorem 1 and selected steps of the other proofs: the exclusion of the four-mark and cyclic five-mark arrays in Theorem 2(2) at normalized placements of the marks, and selected characteristic-17 and characteristic-5 eliminations behind Theorems 3, 4 and 5, including the classification and independence step for the last five-edge graphs; the curve and Berkovich-tree arguments are not formalized. Checked with lake comparator using nanoda 0.4.32. Lean source: \url{https://github.com/david44hello/paper_berkovich-trees-wronskian-models/tree/v1.31/lean}}\setcounter{footnote}{1}
+{\renewcommand{\footnotesize}{\fontsize{5.0}{5.5}\selectfont}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_berkovich-trees-wronskian-models/tree/main/timestamps}{timestamp proofs} on GitHub):
+\leftmargini=2\labelsep\begin{itemize}[topsep=1pt,itemsep=0pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-16, 14:25 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25295356}{doi:10.5281/zenodo.25295356} (latest \href{https://doi.org/10.5281/zenodo.25295355}{25295355}) $\cdot$ \href{https://github.com/david44hello/paper_berkovich-trees-wronskian-models/tree/v1.31}{GitHub v1.31} $\cdot$ \href{https://hexagonmath.org/2612.02920}{Hexagon 2612.02920}
+\item \textbf{2026-12-23, 14:15 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25568238}{doi:10.5281/zenodo.25568238} $\cdot$ \href{https://github.com/david44hello/paper_berkovich-trees-wronskian-models/tree/v2}{GitHub v2}
+\end{itemize}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_berkovich-trees-wronskian-models/tree/v1.31/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). 47 of 52 checked statements are proved unconditionally (all fourteen order-array parts of~Theorem~1, seven~Theorem~2 and~Lemma~3.1 steps including the bipyramid model of~equation~2.9 and characteristic-0 exclusion of the four-mark and cyclic five-mark arrays at normalized placements, six characteristic-17 steps of~Theorem~3 and~Lemma~4.1, thirteen characteristic-5, directed-graph, divisibility, linear-independence, and cross-product steps of~Theorem~4 part~3, Lemma~6.1, Lemma~6.3, and~Theorem~5, and seven arithmetic and mod-7 steps of~Theorem~6 including the six order cases of~Table~2), and 5 (the final numerical bound of~Lemma~3.1, the constant-ratio bound of~Theorem~2 part~1, the three-active-label contradiction of~Theorem~4 part~3, the four-edge graph classification of~Lemma~6.1, and the five-edge graph classification of~Theorem~5) are proved from unformalized paper-derived bounds and graph conditions of this paper (the lower bound nine on the multiplicity ratio, the upper bounds of~Lemma~3.1 and~Theorem~2 part~1, the Riemann--Hurwitz edge-degree inequalities, the no-reversed-pair property, and the~Lemma~6.3 degree profiles), passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorems~2--7 as statements about curves, logarithmic differentials, Berkovich trees, $p$-adic reduction, and Kummer covers, the optimal-face description of~Section~2.2, Table~2 color counts, and~Lemmas~5.1, 6.2, and~7.1 are not formalized as stated.}
+}
+\setcounter{footnote}{2}
 
 \section{Introduction}\label{sec:intro}
 
@@ -1241,7 +1251,7 @@ Letting $N \to \infty$, we obtain $d/\chi \le B_n$.
 \end{proof}
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, steered by the author, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \begin{thebibliography}{Ber90}
 
